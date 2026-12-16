@@ -192,12 +192,13 @@
 
     <!-- ==================== VIEW A: HUGE HOME PAGE ==================== -->
     <section id="view-home" class="space-y-12 sm:space-y-16 pb-20">
-      <!-- Hero Section -->
+      <!-- Hero Section: Strictly Two Non-Overlapping Columns -->
       <div class="bg-gradient-to-b from-white via-slate-50 to-slate-100/70 border-b border-slate-200/70 pt-8 sm:pt-10 pb-12 sm:pb-14 px-4 sm:px-6 lg:px-8">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div class="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0">
-            <h1 class="text-[clamp(1.15rem,4.4vw,3.4rem)] font-extrabold tracking-tight text-slate-950 leading-[1.1] whitespace-nowrap">
-              Learn directly from real teachers
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Left Column: Contained cleanly inside its own 7-column track -->
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0 overflow-hidden">
+            <h1 class="text-[clamp(1.65rem,3.6vw,3.1rem)] font-extrabold tracking-tight text-slate-950 leading-[1.12] break-words">
+              Learn directly from real teacher
             </h1>
 
             <p class="text-sm sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
@@ -230,7 +231,7 @@
             </div>
           </div>
 
-          <!-- Right Card: Live Account Status & Access Gate -->
+          <!-- Right Column: Live Account Status & Access Gate Card -->
           <div class="lg:col-span-5 min-w-0">
             <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 p-5 sm:p-8 space-y-5 sm:space-y-6">
               <div class="flex items-center justify-between gap-3">
@@ -918,7 +919,7 @@
           <ol class="list-decimal pl-5 space-y-1.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
             <li><strong>Google Fonts CSS2 API</strong> (`fonts.googleapis.com`) — Unified Plus Jakarta Sans + IBM Plex Sans Arabic + Cairo typography.</li>
             <li><strong>Google OAuth 2.0 Identity Endpoint</strong> (`accounts.google.com/o/oauth2/v2/auth`) — Optional Google sign-in via Supabase OAuth.</li>
-            <li><strong>Facebook Login OAuth Dialog</strong> (`facebook.com/v19.0/dialog/oauth`) — Optional Facebook sign-in.</li>
+            <li><strong>Facebook Login OAuth Dialog</strong> (`facebook.com/v19.0/dialog/oauth`) — Optional Facebook sign-in via Supabase OAuth.</li>
             <li><strong>Private Signed CDN Storage API</strong> (S3/R2 Presigned Put/Get) — Encrypted private storage for 21+ Teacher IDs & video byte-range streams.</li>
             <li><strong>Deployed AI Mini-Bot Inference Endpoint</strong> (`generativelanguage.googleapis.com` / server route) — Live AI assistant.</li>
             <li><strong>Web MediaRecorder & HTML5 Canvas API</strong> (Browser Native) — Real video stream capture & buttonless physics/chemistry labs.</li>
@@ -948,7 +949,7 @@ CREATE TABLE courses (
 CREATE TABLE delivery_queue_5mb (
   seq_id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id TEXT NOT NULL,
-  payload_bytes INTEGER CHECK(payload_bytes <= 5242880),
+  payload_bytes INTEGER CHECK(payload_bytes &lt;= 5242880),
   payload_json TEXT NOT NULL,
   acked INTEGER DEFAULT 0
 );</pre>
@@ -986,7 +987,7 @@ public async Task ExecuteSpecialUninstallAsync(
   <!-- ==================== 10. COMPLETE APPLICATION LOGIC ==================== -->
   <script>
     // =========================================================================
-    // 0. SUPABASE CLIENT & GOOGLE OAUTH REDIRECT CONFIGURATION
+    // 0. SUPABASE CLIENT & OAUTH REDIRECT CONFIGURATION
     // =========================================================================
     const SUPABASE_URL = 'https://ohsnaazxesebgsmpaiow.supabase.co';
     const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_EUdwaR8Lecmv24VwCUTJyA_a3YMapkC';
@@ -1006,11 +1007,26 @@ public async Task ExecuteSpecialUninstallAsync(
       console.warn('Supabase client initialization fallback:', err);
     }
 
+    function formatOAuthProviderLabel(authUser) {
+      const rawProvider = (authUser && authUser.app_metadata && authUser.app_metadata.provider) || '';
+      if (!rawProvider) return 'OAuth';
+      const lower = String(rawProvider).toLowerCase();
+      if (lower === 'google') return 'Google OAuth';
+      if (lower === 'facebook') return 'Facebook OAuth';
+      return `${rawProvider.charAt(0).toUpperCase()}${rawProvider.slice(1)} OAuth`;
+    }
+
     function syncSupabaseOAuthUser(authUser) {
       if (!authUser) return null;
       const email = authUser.email || '';
       const meta = authUser.user_metadata || {};
-      const usernameBase = (meta.preferred_username || (email ? email.split('@')[0] : '') || `google_${authUser.id.slice(0, 8)}`)
+      const providerLabel = formatOAuthProviderLabel(authUser);
+      const providerPrefix = ((authUser.app_metadata && authUser.app_metadata.provider) || 'oauth')
+        .toString()
+        .trim()
+        .toLowerCase();
+
+      const usernameBase = (meta.preferred_username || (email ? email.split('@')[0] : '') || `${providerPrefix}_${authUser.id.slice(0, 8)}`)
         .toString()
         .trim()
         .toLowerCase();
@@ -1035,14 +1051,14 @@ public async Task ExecuteSpecialUninstallAsync(
           idCountry: null,
           privateIdToken: null,
           verified21Plus: false,
-          authProvider: 'Google OAuth'
+          authProvider: providerLabel
         };
         appState.users.push(existing);
       } else {
         existing.supabaseAuthId = authUser.id;
         existing.displayName = displayName;
         if (avatarUrl) existing.avatarUrl = avatarUrl;
-        existing.authProvider = 'Google OAuth';
+        existing.authProvider = providerLabel;
       }
 
       appState.currentUserId = existing.id;
@@ -1070,7 +1086,7 @@ public async Task ExecuteSpecialUninstallAsync(
             closeAuthModal();
             refreshAllUI();
             if (event === 'SIGNED_IN' && synced) {
-              showToast(`Signed in via Google as ${synced.displayName}.`);
+              showToast(`Signed in via ${synced.authProvider} as ${synced.displayName}.`);
             }
           }
         });
@@ -1413,30 +1429,32 @@ public async Task ExecuteSpecialUninstallAsync(
 
     async function startOAuthFlow(provider) {
       document.getElementById('authErrorBanner').classList.add('hidden');
+      const normalized = String(provider || '').trim();
+      const supabaseProviderSlug = normalized.toLowerCase();
 
-      if (provider === 'Google' && supabaseClient && supabaseClient.auth) {
+      if (supabaseClient && supabaseClient.auth && (supabaseProviderSlug === 'google' || supabaseProviderSlug === 'facebook')) {
         try {
           const redirectTo = window.location.origin + window.location.pathname;
           const { error } = await supabaseClient.auth.signInWithOAuth({
-            provider: 'google',
+            provider: supabaseProviderSlug,
             options: {
               redirectTo
             }
           });
           if (!error) {
-            showToast('Redirecting to Google sign-in...');
+            showToast(`Redirecting to ${normalized} sign-in...`);
             return;
           }
-          console.warn('Supabase Google OAuth fallback:', error.message);
+          console.warn(`Supabase ${normalized} OAuth fallback:`, error.message);
         } catch (err) {
-          console.warn('Supabase Google OAuth exception fallback:', err);
+          console.warn(`Supabase ${normalized} OAuth exception fallback:`, err);
         }
       }
 
       switchAuthTab('register');
-      document.getElementById('regUsername').value = `${provider.toLowerCase()}_user_${Math.floor(100 + Math.random() * 899)}`;
-      document.getElementById('regDisplayName').value = `${provider} Verified Learner`;
-      showToast(`${provider} OAuth connected! Choose your permanent role below to complete sign-in.`);
+      document.getElementById('regUsername').value = `${supabaseProviderSlug || 'oauth'}_user_${Math.floor(100 + Math.random() * 899)}`;
+      document.getElementById('regDisplayName').value = `${normalized || 'OAuth'} Verified Learner`;
+      showToast(`${normalized || 'OAuth'} connected! Choose your permanent role below to complete sign-in.`);
     }
 
     async function signOutUser() {
