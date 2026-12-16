@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>3alemny (علمني) — Real Video Learning, Contact & Teaching Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS Client v2 for Cross-Device Synchronization -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <!-- Unified Arabic & English Brand Typography: Plus Jakarta Sans + IBM Plex Sans Arabic + Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1087,6 +1089,298 @@ public async Task ExecuteSpecialUninstallAsync(
 
     const sessionVideoUrls = {};
 
+    // =========================================================================
+    // B0. SUPABASE CROSS-DEVICE CLOUD SYNC MODULE
+    // =========================================================================
+    const SUPABASE_URL = 'https://ohsnaazxesebgsmpaiow.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9oc25hYXp4ZXNlYmdzbXBhaW93Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU3MTQ3NjIsImV4cCI6MjA5MTI5MDc2Mn0.jT5x4bT_2d9Y0r0z-w7R0yF8hG7J2qN4K8vL5pM9xQ0';
+    const SUPABASE_VIDEO_BUCKET = 'lesson-videos';
+
+    let supabaseClient = null;
+    let isHydratingCloud = false;
+
+    try {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (err) {
+      console.warn('Supabase client initialization skipped (offline/unavailable):', err);
+      supabaseClient = null;
+    }
+
+    async function upsertProfileToCloud(userObj) {
+      if (!supabaseClient || !userObj || !userObj.id) return false;
+      try {
+        const row = {
+          id: userObj.id,
+          username: userObj.username,
+          password: userObj.password || '',
+          display_name: userObj.displayName || userObj.username,
+          avatar_url: userObj.avatarUrl || '',
+          role: userObj.role,
+          role_locked: Boolean(userObj.roleLocked),
+          dob: userObj.dob || null,
+          id_country: userObj.idCountry || null,
+          private_id_token: userObj.privateIdToken || null,
+          verified_21_plus: Boolean(userObj.verified21Plus),
+          auth_provider: userObj.authProvider || 'System Account',
+          updated_at: new Date().toISOString()
+        };
+        const { error } = await supabaseClient
+          .from('profiles')
+          .upsert(row, { onConflict: 'id' });
+        if (error) {
+          console.warn('Supabase profiles upsert warning:', error.message);
+          return false;
+        }
+        return true;
+      } catch (err) {
+        console.warn('Supabase profiles sync error (offline fallback active):', err);
+        return false;
+      }
+    }
+
+    async function saveCourseToCloud(courseObj) {
+      if (!supabaseClient || !courseObj || !courseObj.id) return false;
+      try {
+        const cleanLessons = (courseObj.lessons || []).map(l => ({
+          ...l,
+          videoUrl: l.videoUrl && !l.videoUrl.startsWith('blob:') ? l.videoUrl : ''
+        }));
+        const row = {
+          id: courseObj.id,
+          teacher_id: courseObj.teacherId,
+          teacher_name: courseObj.teacherName,
+          subject: courseObj.subject,
+          title: courseObj.title,
+          description: courseObj.description || '',
+          lessons: cleanLessons,
+          created_at: courseObj.createdAt || new Date().toISOString()
+        };
+        const { error } = await supabaseClient
+          .from('courses')
+          .upsert(row, { onConflict: 'id' });
+        if (error) {
+          console.warn('Supabase courses upsert warning:', error.message);
+          return false;
+        }
+        return true;
+      } catch (err) {
+        console.warn('Supabase courses sync error (offline fallback active):', err);
+        return false;
+      }
+    }
+
+    async function syncStateToCloud() {
+      if (!supabaseClient || isHydratingCloud) return;
+      try {
+        const userPromises = appState.users.map(u => upsertProfileToCloud(u));
+        const coursePromises = appState.courses.map(c => saveCourseToCloud(c));
+        await Promise.allSettled([...userPromises, ...coursePromises]);
+      } catch (err) {
+        console.warn('syncStateToCloud error:', err);
+      }
+    }
+
+    async function uploadLessonVideoToCloud(lessonId, blobOrFile, fileNameHint) {
+      if (!supabaseClient || !(blobOrFile instanceof Blob)) return '';
+      try {
+        const safeName = (fileNameHint || 'lesson_video.mp4').replace(/[^a-zA-Z0-9._-]/g, '_');
+        const storagePath = `${lessonId}/${Date.now()}_${safeName}`;
+        const contentType = blobOrFile.type || (safeName.endsWith('.webm') ? 'video/webm' : 'video/mp4');
+
+        const { error: uploadError } = await supabaseClient.storage
+          .from(SUPABASE_VIDEO_BUCKET)
+          .upload(storagePath, blobOrFile, {
+            cacheControl: '3600',
+            contentType,
+            upsert: true
+          });
+
+        if (uploadError) {
+          console.warn('Supabase storage upload warning:', uploadError.message);
+          return '';
+        }
+
+        const { data } = supabaseClient.storage
+          .from(SUPABASE_VIDEO_BUCKET)
+          .getPublicUrl(storagePath);
+
+        return data && data.publicUrl ? data.publicUrl : '';
+      } catch (err) {
+        console.warn('uploadLessonVideoToCloud error (local IndexedDB fallback active):', err);
+        return '';
+      }
+    }
+
+    async function sendMessageToCloud(threadObj, msgObj) {
+      if (!supabaseClient || !threadObj || !msgObj) return false;
+      try {
+        const row = {
+          id: msgObj.id,
+          thread_id: threadObj.id,
+          student_id: threadObj.studentId,
+          student_name: threadObj.studentName,
+          teacher_id: threadObj.teacherId,
+          teacher_name: threadObj.teacherName,
+          sender_id: msgObj.senderId,
+          sender_name: msgObj.senderName,
+          sender_role: msgObj.senderRole,
+          text: msgObj.text,
+          time_label: msgObj.time,
+          created_at: msgObj.createdAt || new Date().toISOString()
+        };
+        const { error } = await supabaseClient
+          .from('messages')
+          .upsert(row, { onConflict: 'id' });
+        if (error) {
+          console.warn('Supabase messages insert warning:', error.message);
+          return false;
+        }
+        return true;
+      } catch (err) {
+        console.warn('sendMessageToCloud error (offline fallback active):', err);
+        return false;
+      }
+    }
+
+    async function hydrateFromCloud() {
+      if (!supabaseClient) return false;
+      isHydratingCloud = true;
+      try {
+        const [profilesRes, coursesRes, messagesRes] = await Promise.all([
+          supabaseClient.from('profiles').select('*'),
+          supabaseClient.from('courses').select('*').order('created_at', { ascending: false }),
+          supabaseClient.from('messages').select('*').order('created_at', { ascending: true })
+        ]);
+
+        // 1. Merge remote profiles safely without wiping local users
+        if (profilesRes && Array.isArray(profilesRes.data)) {
+          profilesRes.data.forEach(r => {
+            if (!r || !r.id || !r.username) return;
+            const mappedUser = {
+              id: r.id,
+              username: String(r.username).trim().toLowerCase(),
+              password: r.password || '',
+              displayName: r.display_name || r.username,
+              avatarUrl: r.avatar_url || buildAvatarFallback(r.display_name || r.username),
+              role: r.role === 'teacher' ? 'teacher' : 'student',
+              roleLocked: r.role_locked !== false,
+              dob: r.dob || null,
+              idCountry: r.id_country || null,
+              privateIdToken: r.private_id_token || null,
+              verified21Plus: Boolean(r.verified_21_plus),
+              authProvider: r.auth_provider || 'System Account'
+            };
+            const existingIdx = appState.users.findIndex(
+              u => u.id === mappedUser.id || u.username === mappedUser.username
+            );
+            if (existingIdx >= 0) {
+              appState.users[existingIdx] = {
+                ...appState.users[existingIdx],
+                ...mappedUser,
+                password: mappedUser.password || appState.users[existingIdx].password
+              };
+            } else {
+              appState.users.push(mappedUser);
+            }
+          });
+        }
+
+        // 2. Merge remote courses safely without wiping local courses or persistent videoUrls
+        if (coursesRes && Array.isArray(coursesRes.data)) {
+          coursesRes.data.forEach(r => {
+            if (!r || !r.id) return;
+            const remoteLessons = Array.isArray(r.lessons) ? r.lessons : [];
+            const existingIdx = appState.courses.findIndex(c => c.id === r.id);
+            const existingCourse = existingIdx >= 0 ? appState.courses[existingIdx] : null;
+
+            const mergedLessons = remoteLessons.map(rl => {
+              const localLes = existingCourse && Array.isArray(existingCourse.lessons)
+                ? existingCourse.lessons.find(ll => ll.id === rl.id)
+                : null;
+              const bestVideoUrl = (rl.videoUrl && !rl.videoUrl.startsWith('blob:'))
+                ? rl.videoUrl
+                : (localLes && localLes.videoUrl && !localLes.videoUrl.startsWith('blob:') ? localLes.videoUrl : '');
+              return {
+                ...(localLes || {}),
+                ...rl,
+                videoUrl: bestVideoUrl
+              };
+            });
+
+            // Preserve any local-only appended lessons not yet in remote row
+            if (existingCourse && Array.isArray(existingCourse.lessons)) {
+              existingCourse.lessons.forEach(ll => {
+                if (!mergedLessons.some(ml => ml.id === ll.id)) {
+                  mergedLessons.push(ll);
+                }
+              });
+            }
+
+            const mergedCourse = {
+              id: r.id,
+              teacherId: r.teacher_id,
+              teacherName: r.teacher_name,
+              subject: r.subject,
+              title: r.title,
+              description: r.description || '',
+              lessons: mergedLessons,
+              createdAt: r.created_at || (existingCourse && existingCourse.createdAt) || new Date().toISOString()
+            };
+
+            if (existingIdx >= 0) {
+              appState.courses[existingIdx] = mergedCourse;
+            } else {
+              appState.courses.push(mergedCourse);
+            }
+          });
+        }
+
+        // 3. Merge remote chat messages into appState.threads safely
+        if (messagesRes && Array.isArray(messagesRes.data)) {
+          messagesRes.data.forEach(m => {
+            if (!m || !m.id || !m.student_id || !m.teacher_id) return;
+            const threadId = m.thread_id || `thr_${m.student_id}_${m.teacher_id}`;
+            let thread = appState.threads.find(
+              t => t.id === threadId || (t.studentId === m.student_id && t.teacherId === m.teacher_id)
+            );
+            if (!thread) {
+              thread = {
+                id: threadId,
+                studentId: m.student_id,
+                studentName: m.student_name || 'Student',
+                teacherId: m.teacher_id,
+                teacherName: m.teacher_name || 'Teacher',
+                messages: []
+              };
+              appState.threads.push(thread);
+            }
+            if (!thread.messages.some(existingMsg => existingMsg.id === m.id)) {
+              thread.messages.push({
+                id: m.id,
+                senderId: m.sender_id,
+                senderName: m.sender_name || 'User',
+                senderRole: m.sender_role || 'student',
+                text: m.text || '',
+                time: m.time_label || (m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''),
+                createdAt: m.created_at || new Date().toISOString()
+              });
+            }
+          });
+        }
+
+        persistAppState();
+        refreshAllUI();
+        return true;
+      } catch (err) {
+        console.warn('hydrateFromCloud error (continuing with local state):', err);
+        return false;
+      } finally {
+        isHydratingCloud = false;
+      }
+    }
+
     function loadAppState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1142,6 +1436,7 @@ public async Task ExecuteSpecialUninstallAsync(
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       loadAppState();
+      hydrateFromCloud();
       const bar = document.getElementById('loadingBar');
       const status = document.getElementById('loadingStatus');
       const steps = [
@@ -1304,6 +1599,7 @@ public async Task ExecuteSpecialUninstallAsync(
         appState.users.push(newUser);
         appState.currentUserId = newUser.id;
         persistAppState();
+        upsertProfileToCloud(newUser);
         closeAuthModal();
         refreshAllUI();
         showToast(`Welcome, ${newUser.displayName}! Role permanently locked as ${newUser.role.toUpperCase()}.`);
@@ -1326,6 +1622,7 @@ public async Task ExecuteSpecialUninstallAsync(
 
       appState.currentUserId = user.id;
       persistAppState();
+      upsertProfileToCloud(user);
       closeAuthModal();
       refreshAllUI();
       showToast(`Signed in as ${user.displayName} (${user.role.toUpperCase()} — Role Locked).`);
@@ -2365,17 +2662,25 @@ public async Task ExecuteSpecialUninstallAsync(
       const resolvedOptWrong = optWrong || 'I need to review the video again';
 
       const lessonId = 'les_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-      sessionVideoUrls[lessonId] = currentTeacherVideoUrl;
+      let persistentCloudVideoUrl = '';
       if (currentDraftVideoFile instanceof Blob) {
         await saveVideoBlobToDB(lessonId, currentDraftVideoFile);
+        if (!silent) showToast('Uploading lesson video to cloud storage...');
+        persistentCloudVideoUrl = await uploadLessonVideoToCloud(
+          lessonId,
+          currentDraftVideoFile,
+          currentTeacherVideoLabel || 'Teacher_Lesson_Video.mp4'
+        );
       }
+      const resolvedPlayableUrl = persistentCloudVideoUrl || currentTeacherVideoUrl;
+      sessionVideoUrls[lessonId] = resolvedPlayableUrl;
 
       stagedLessons.push({
         id: lessonId,
         title: resolvedLessonTitle,
         summary: lessonSummary,
         captions: lessonCaptions,
-        videoUrl: currentTeacherVideoUrl,
+        videoUrl: resolvedPlayableUrl,
         videoLabel: currentTeacherVideoLabel || 'Teacher_Lesson_Video.mp4',
         videoSize: currentTeacherVideoSizeText,
         meaningBoxes: draftMeaningBoxes.filter(m => m.term.trim() || m.meaning.trim()),
@@ -2476,6 +2781,8 @@ public async Task ExecuteSpecialUninstallAsync(
         const appendedLessons = [...stagedLessons];
         deliveryEngine.enqueue(user.id, 'APPEND_COURSE_LESSONS', { courseId: existingCourse.id, count: appendedLessons.length }, () => {
           existingCourse.lessons.push(...appendedLessons);
+          persistAppState();
+          saveCourseToCloud(existingCourse);
           stagedLessons = [];
           renderStagedLessons();
           refreshAllUI();
@@ -2502,6 +2809,8 @@ public async Task ExecuteSpecialUninstallAsync(
 
       deliveryEngine.enqueue(user.id, 'PUBLISH_VIDEO_COURSE', newCourse, () => {
         appState.courses.unshift(newCourse);
+        persistAppState();
+        saveCourseToCloud(newCourse);
         stagedLessons = [];
         document.getElementById('dashCourseTitle').value = '';
         document.getElementById('dashCourseDescription').value = '';
@@ -2722,7 +3031,8 @@ public async Task ExecuteSpecialUninstallAsync(
       }
 
       const videoEl = document.getElementById('realLessonVideoEl');
-      const playableUrl = sessionVideoUrls[lesson.id] || lesson.videoUrl || await loadVideoBlobUrlFromDB(lesson.id);
+      const persistentCloudUrl = lesson.videoUrl && !lesson.videoUrl.startsWith('blob:') ? lesson.videoUrl : '';
+      const playableUrl = persistentCloudUrl || sessionVideoUrls[lesson.id] || lesson.videoUrl || await loadVideoBlobUrlFromDB(lesson.id);
       if (playableUrl) {
         videoEl.src = playableUrl;
       } else {
@@ -3016,13 +3326,15 @@ public async Task ExecuteSpecialUninstallAsync(
         senderName: user.displayName,
         senderRole: user.role,
         text,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        createdAt: new Date().toISOString()
       };
 
       input.value = '';
       deliveryEngine.enqueue(user.id, 'HUMAN_CHAT_MESSAGE', msg, () => {
         thread.messages.push(msg);
         persistAppState();
+        sendMessageToCloud(thread, msg);
         refreshAllUI();
         if (user.role === 'student') {
           showToast('Message sent! Waiting for the real teacher to sign in and reply manually.');
