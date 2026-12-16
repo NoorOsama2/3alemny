@@ -1069,6 +1069,14 @@ public async Task ExecuteSpecialUninstallAsync(
     async function initSupabaseAuthListeners() {
       if (!supabaseClient || !supabaseClient.auth) return;
 
+      // Surface OAuth redirect/callback errors present in URL hash or query parameters
+      const callbackError = extractOAuthCallbackError();
+      if (callbackError) {
+        openAuthModal('login');
+        showAuthError(callbackError);
+        showToast(callbackError);
+      }
+
       try {
         const { data } = await supabaseClient.auth.getSession();
         if (data && data.session && data.session.user) {
@@ -1077,6 +1085,8 @@ public async Task ExecuteSpecialUninstallAsync(
         }
       } catch (err) {
         console.warn('Supabase getSession check:', err);
+        const message = (err && err.message) ? err.message : 'Unable to verify existing OAuth session.';
+        showAuthError(message);
       }
 
       try {
@@ -1093,6 +1103,26 @@ public async Task ExecuteSpecialUninstallAsync(
       } catch (err) {
         console.warn('Supabase onAuthStateChange listener:', err);
       }
+    }
+
+    function extractOAuthCallbackError() {
+      const searchParams = new URLSearchParams(window.location.search || '');
+      const rawHash = (window.location.hash || '').replace(/^#/, '');
+      const hashParams = new URLSearchParams(rawHash);
+
+      const errorCode = searchParams.get('error_code') || hashParams.get('error_code') || '';
+      const errorSlug = searchParams.get('error') || hashParams.get('error') || '';
+      const rawDescription = searchParams.get('error_description') || hashParams.get('error_description') || '';
+      const description = rawDescription ? decodeURIComponent(rawDescription.replace(/\+/g, ' ')) : '';
+
+      if (!errorCode && !errorSlug && !description) return '';
+
+      const parts = [];
+      if (description) parts.push(description);
+      else if (errorSlug) parts.push(errorSlug.replace(/_/g, ' '));
+
+      if (errorCode) parts.push(`[Code: ${errorCode}]`);
+      return `OAuth Sign-In Error: ${parts.join(' ')}`.trim();
     }
 
     // =========================================================================
@@ -1432,29 +1462,46 @@ public async Task ExecuteSpecialUninstallAsync(
       const normalized = String(provider || '').trim();
       const supabaseProviderSlug = normalized.toLowerCase();
 
-      if (supabaseClient && supabaseClient.auth && (supabaseProviderSlug === 'google' || supabaseProviderSlug === 'facebook')) {
-        try {
-          const redirectTo = window.location.origin + window.location.pathname;
-          const { error } = await supabaseClient.auth.signInWithOAuth({
-            provider: supabaseProviderSlug,
-            options: {
-              redirectTo
-            }
-          });
-          if (!error) {
-            showToast(`Redirecting to ${normalized} sign-in...`);
-            return;
-          }
-          console.warn(`Supabase ${normalized} OAuth fallback:`, error.message);
-        } catch (err) {
-          console.warn(`Supabase ${normalized} OAuth exception fallback:`, err);
-        }
+      // Only use local pre-fill registration fallback when Supabase Auth itself is unavailable
+      if (!supabaseClient || !supabaseClient.auth || (supabaseProviderSlug !== 'google' && supabaseProviderSlug !== 'facebook')) {
+        switchAuthTab('register');
+        document.getElementById('regUsername').value = `${supabaseProviderSlug || 'oauth'}_user_${Math.floor(100 + Math.random() * 899)}`;
+        document.getElementById('regDisplayName').value = `${normalized || 'OAuth'} Verified Learner`;
+        showToast(`${normalized || 'OAuth'} connected! Choose your permanent role below to complete sign-in.`);
+        return;
       }
 
-      switchAuthTab('register');
-      document.getElementById('regUsername').value = `${supabaseProviderSlug || 'oauth'}_user_${Math.floor(100 + Math.random() * 899)}`;
-      document.getElementById('regDisplayName').value = `${normalized || 'OAuth'} Verified Learner`;
-      showToast(`${normalized || 'OAuth'} connected! Choose your permanent role below to complete sign-in.`);
+      try {
+        const redirectTo = window.location.origin + window.location.pathname;
+        const { data, error } = await supabaseClient.auth.signInWithOAuth({
+          provider: supabaseProviderSlug,
+          options: {
+            redirectTo
+          }
+        });
+
+        if (error) {
+          const detailParts = [error.message || `${normalized} OAuth failed.`];
+          if (error.code) detailParts.push(`[Code: ${error.code}]`);
+          if (error.status) detailParts.push(`(Status ${error.status})`);
+          const formattedError = `${normalized} OAuth Error: ${detailParts.join(' ')}`;
+          showAuthError(formattedError);
+          showToast(formattedError);
+          return;
+        }
+
+        if (data && data.url) {
+          showToast(`Redirecting to ${normalized} sign-in...`);
+          window.location.assign(data.url);
+        } else {
+          showToast(`Initiated ${normalized} OAuth sign-in.`);
+        }
+      } catch (err) {
+        const errMessage = (err && err.message) ? err.message : `Unexpected error starting ${normalized} OAuth.`;
+        const formattedError = `${normalized} OAuth Error: ${errMessage}`;
+        showAuthError(formattedError);
+        showToast(formattedError);
+      }
     }
 
     async function signOutUser() {
