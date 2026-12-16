@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>3alemny (علمني) — Real Video Learning, Contact & Teaching Platform</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Supabase JS Client v2 for Cross-Device Synchronization -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <!-- Unified Arabic & English Brand Typography: Plus Jakarta Sans + IBM Plex Sans Arabic + Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -197,13 +196,8 @@
       <div class="bg-gradient-to-b from-white via-slate-50 to-slate-100/70 border-b border-slate-200/70 pt-8 sm:pt-10 pb-12 sm:pb-14 px-4 sm:px-6 lg:px-8">
         <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div class="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold max-w-full">
-              <span class="w-2 h-2 rounded-full bg-indigo-600 shrink-0"></span>
-              <span class="truncate">Multi-Subject Video Learning & Direct Teacher Contact</span>
-            </div>
-
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-950 leading-[1.1] break-words">
-              Learn directly from real teachers, real classes, and hands-on video labs.
+            <h1 class="text-[clamp(1.15rem,4.4vw,3.4rem)] font-extrabold tracking-tight text-slate-950 leading-[1.1] whitespace-nowrap">
+              Learn directly from real teachers
             </h1>
 
             <p class="text-sm sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
@@ -307,9 +301,6 @@
               No overlay buttons or floating pins. Tap or drag directly on the chemistry glassware or the convex mirror & optical light source below.
             </p>
           </div>
-          <span id="interactiveAccessHint" class="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-3.5 py-1.5 rounded-xl self-start sm:self-auto">
-            Sign in for full recorded observations
-          </span>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
@@ -468,7 +459,6 @@
             Students write first. Messages remain waiting until the real teacher signs into their own verified account and replies manually—zero automated bot answers.
           </p>
         </div>
-        <div id="chatRoleNotice" class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700"></div>
       </div>
 
       <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[500px]">
@@ -525,17 +515,10 @@
       <!-- Dedicated Dashboard Header -->
       <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
         <div class="space-y-2 min-w-0">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold max-w-full">
-            <span class="truncate">dashboard.3alemny.edu • Verified 21+ Teacher Studio</span>
-          </div>
           <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight">Teacher Video Course & Meaning Box Studio</h1>
           <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
             Upload real playable video lessons across any subject, add multiple lessons to a course, spawn modular pull-up meaning boxes, and configure Right/Wrong branching checkpoints.
           </p>
-        </div>
-        <div id="teacherVerificationSummary" class="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs space-y-1 shrink-0">
-          <div class="font-bold text-emerald-400">✓ 21+ Identity Verified</div>
-          <div id="dashTeacherIdentity" class="text-slate-300">Private Encrypted Storage Active</div>
         </div>
       </div>
 
@@ -934,7 +917,7 @@
           <h4 class="font-extrabold text-sm text-slate-900 mb-2">Audited External API Registry (6 of 15 Maximum Used)</h4>
           <ol class="list-decimal pl-5 space-y-1.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
             <li><strong>Google Fonts CSS2 API</strong> (`fonts.googleapis.com`) — Unified Plus Jakarta Sans + IBM Plex Sans Arabic + Cairo typography.</li>
-            <li><strong>Google OAuth 2.0 Identity Endpoint</strong> (`accounts.google.com/o/oauth2/v2/auth`) — Optional Google sign-in.</li>
+            <li><strong>Google OAuth 2.0 Identity Endpoint</strong> (`accounts.google.com/o/oauth2/v2/auth`) — Optional Google sign-in via Supabase OAuth.</li>
             <li><strong>Facebook Login OAuth Dialog</strong> (`facebook.com/v19.0/dialog/oauth`) — Optional Facebook sign-in.</li>
             <li><strong>Private Signed CDN Storage API</strong> (S3/R2 Presigned Put/Get) — Encrypted private storage for 21+ Teacher IDs & video byte-range streams.</li>
             <li><strong>Deployed AI Mini-Bot Inference Endpoint</strong> (`generativelanguage.googleapis.com` / server route) — Live AI assistant.</li>
@@ -1002,6 +985,100 @@ public async Task ExecuteSpecialUninstallAsync(
 
   <!-- ==================== 10. COMPLETE APPLICATION LOGIC ==================== -->
   <script>
+    // =========================================================================
+    // 0. SUPABASE CLIENT & GOOGLE OAUTH REDIRECT CONFIGURATION
+    // =========================================================================
+    const SUPABASE_URL = 'https://ohsnaazxesebgsmpaiow.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_EUdwaR8Lecmv24VwCUTJyA_a3YMapkC';
+
+    let supabaseClient = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+          }
+        });
+      }
+    } catch (err) {
+      console.warn('Supabase client initialization fallback:', err);
+    }
+
+    function syncSupabaseOAuthUser(authUser) {
+      if (!authUser) return null;
+      const email = authUser.email || '';
+      const meta = authUser.user_metadata || {};
+      const usernameBase = (meta.preferred_username || (email ? email.split('@')[0] : '') || `google_${authUser.id.slice(0, 8)}`)
+        .toString()
+        .trim()
+        .toLowerCase();
+      const displayName = meta.full_name || meta.name || email || usernameBase;
+      const avatarUrl = meta.avatar_url || meta.picture || buildAvatarFallback(displayName);
+
+      let existing = appState.users.find(
+        u => (u.supabaseAuthId && u.supabaseAuthId === authUser.id) || u.username === usernameBase
+      );
+
+      if (!existing) {
+        existing = {
+          id: 'usr_supa_' + authUser.id.slice(0, 12),
+          supabaseAuthId: authUser.id,
+          username: usernameBase,
+          password: '',
+          displayName,
+          avatarUrl,
+          role: 'student',
+          roleLocked: true,
+          dob: null,
+          idCountry: null,
+          privateIdToken: null,
+          verified21Plus: false,
+          authProvider: 'Google OAuth'
+        };
+        appState.users.push(existing);
+      } else {
+        existing.supabaseAuthId = authUser.id;
+        existing.displayName = displayName;
+        if (avatarUrl) existing.avatarUrl = avatarUrl;
+        existing.authProvider = 'Google OAuth';
+      }
+
+      appState.currentUserId = existing.id;
+      persistAppState();
+      return existing;
+    }
+
+    async function initSupabaseAuthListeners() {
+      if (!supabaseClient || !supabaseClient.auth) return;
+
+      try {
+        const { data } = await supabaseClient.auth.getSession();
+        if (data && data.session && data.session.user) {
+          syncSupabaseOAuthUser(data.session.user);
+          refreshAllUI();
+        }
+      } catch (err) {
+        console.warn('Supabase getSession check:', err);
+      }
+
+      try {
+        supabaseClient.auth.onAuthStateChange((event, session) => {
+          if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') && session && session.user) {
+            const synced = syncSupabaseOAuthUser(session.user);
+            closeAuthModal();
+            refreshAllUI();
+            if (event === 'SIGNED_IN' && synced) {
+              showToast(`Signed in via Google as ${synced.displayName}.`);
+            }
+          }
+        });
+      } catch (err) {
+        console.warn('Supabase onAuthStateChange listener:', err);
+      }
+    }
+
     // =========================================================================
     // A. SEQUENTIAL 1-BY-1 DELIVERY ENGINE (<= 5 MB / 5,242,880 BYTES PER ITEM)
     // =========================================================================
@@ -1089,298 +1166,6 @@ public async Task ExecuteSpecialUninstallAsync(
 
     const sessionVideoUrls = {};
 
-    // =========================================================================
-    // B0. SUPABASE CROSS-DEVICE CLOUD SYNC MODULE
-    // =========================================================================
-    const SUPABASE_URL = 'https://ohsnaazxesebgsmpaiow.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_EUdwaR8Lecmv24VwCUTJyA_a3YMapkC';
-    const SUPABASE_VIDEO_BUCKET = 'lesson-videos';
-
-    let supabaseClient = null;
-    let isHydratingCloud = false;
-
-    try {
-      if (window.supabase && typeof window.supabase.createClient === 'function') {
-        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      }
-    } catch (err) {
-      console.warn('Supabase client initialization skipped (offline/unavailable):', err);
-      supabaseClient = null;
-    }
-
-    async function upsertProfileToCloud(userObj) {
-      if (!supabaseClient || !userObj || !userObj.id) return false;
-      try {
-        const row = {
-          id: userObj.id,
-          username: userObj.username,
-          password: userObj.password || '',
-          display_name: userObj.displayName || userObj.username,
-          avatar_url: userObj.avatarUrl || '',
-          role: userObj.role,
-          role_locked: Boolean(userObj.roleLocked),
-          dob: userObj.dob || null,
-          id_country: userObj.idCountry || null,
-          private_id_token: userObj.privateIdToken || null,
-          verified_21_plus: Boolean(userObj.verified21Plus),
-          auth_provider: userObj.authProvider || 'System Account',
-          updated_at: new Date().toISOString()
-        };
-        const { error } = await supabaseClient
-          .from('profiles')
-          .upsert(row, { onConflict: 'id' });
-        if (error) {
-          console.warn('Supabase profiles upsert warning:', error.message);
-          return false;
-        }
-        return true;
-      } catch (err) {
-        console.warn('Supabase profiles sync error (offline fallback active):', err);
-        return false;
-      }
-    }
-
-    async function saveCourseToCloud(courseObj) {
-      if (!supabaseClient || !courseObj || !courseObj.id) return false;
-      try {
-        const cleanLessons = (courseObj.lessons || []).map(l => ({
-          ...l,
-          videoUrl: l.videoUrl && !l.videoUrl.startsWith('blob:') ? l.videoUrl : ''
-        }));
-        const row = {
-          id: courseObj.id,
-          teacher_id: courseObj.teacherId,
-          teacher_name: courseObj.teacherName,
-          subject: courseObj.subject,
-          title: courseObj.title,
-          description: courseObj.description || '',
-          lessons: cleanLessons,
-          created_at: courseObj.createdAt || new Date().toISOString()
-        };
-        const { error } = await supabaseClient
-          .from('courses')
-          .upsert(row, { onConflict: 'id' });
-        if (error) {
-          console.warn('Supabase courses upsert warning:', error.message);
-          return false;
-        }
-        return true;
-      } catch (err) {
-        console.warn('Supabase courses sync error (offline fallback active):', err);
-        return false;
-      }
-    }
-
-    async function syncStateToCloud() {
-      if (!supabaseClient || isHydratingCloud) return;
-      try {
-        const userPromises = appState.users.map(u => upsertProfileToCloud(u));
-        const coursePromises = appState.courses.map(c => saveCourseToCloud(c));
-        await Promise.allSettled([...userPromises, ...coursePromises]);
-      } catch (err) {
-        console.warn('syncStateToCloud error:', err);
-      }
-    }
-
-    async function uploadLessonVideoToCloud(lessonId, blobOrFile, fileNameHint) {
-      if (!supabaseClient || !(blobOrFile instanceof Blob)) return '';
-      try {
-        const safeName = (fileNameHint || 'lesson_video.mp4').replace(/[^a-zA-Z0-9._-]/g, '_');
-        const storagePath = `${lessonId}/${Date.now()}_${safeName}`;
-        const contentType = blobOrFile.type || (safeName.endsWith('.webm') ? 'video/webm' : 'video/mp4');
-
-        const { error: uploadError } = await supabaseClient.storage
-          .from(SUPABASE_VIDEO_BUCKET)
-          .upload(storagePath, blobOrFile, {
-            cacheControl: '3600',
-            contentType,
-            upsert: true
-          });
-
-        if (uploadError) {
-          console.warn('Supabase storage upload warning:', uploadError.message);
-          return '';
-        }
-
-        const { data } = supabaseClient.storage
-          .from(SUPABASE_VIDEO_BUCKET)
-          .getPublicUrl(storagePath);
-
-        return data && data.publicUrl ? data.publicUrl : '';
-      } catch (err) {
-        console.warn('uploadLessonVideoToCloud error (local IndexedDB fallback active):', err);
-        return '';
-      }
-    }
-
-    async function sendMessageToCloud(threadObj, msgObj) {
-      if (!supabaseClient || !threadObj || !msgObj) return false;
-      try {
-        const row = {
-          id: msgObj.id,
-          thread_id: threadObj.id,
-          student_id: threadObj.studentId,
-          student_name: threadObj.studentName,
-          teacher_id: threadObj.teacherId,
-          teacher_name: threadObj.teacherName,
-          sender_id: msgObj.senderId,
-          sender_name: msgObj.senderName,
-          sender_role: msgObj.senderRole,
-          text: msgObj.text,
-          time_label: msgObj.time,
-          created_at: msgObj.createdAt || new Date().toISOString()
-        };
-        const { error } = await supabaseClient
-          .from('messages')
-          .upsert(row, { onConflict: 'id' });
-        if (error) {
-          console.warn('Supabase messages insert warning:', error.message);
-          return false;
-        }
-        return true;
-      } catch (err) {
-        console.warn('sendMessageToCloud error (offline fallback active):', err);
-        return false;
-      }
-    }
-
-    async function hydrateFromCloud() {
-      if (!supabaseClient) return false;
-      isHydratingCloud = true;
-      try {
-        const [profilesRes, coursesRes, messagesRes] = await Promise.all([
-          supabaseClient.from('profiles').select('*'),
-          supabaseClient.from('courses').select('*').order('created_at', { ascending: false }),
-          supabaseClient.from('messages').select('*').order('created_at', { ascending: true })
-        ]);
-
-        // 1. Merge remote profiles safely without wiping local users
-        if (profilesRes && Array.isArray(profilesRes.data)) {
-          profilesRes.data.forEach(r => {
-            if (!r || !r.id || !r.username) return;
-            const mappedUser = {
-              id: r.id,
-              username: String(r.username).trim().toLowerCase(),
-              password: r.password || '',
-              displayName: r.display_name || r.username,
-              avatarUrl: r.avatar_url || buildAvatarFallback(r.display_name || r.username),
-              role: r.role === 'teacher' ? 'teacher' : 'student',
-              roleLocked: r.role_locked !== false,
-              dob: r.dob || null,
-              idCountry: r.id_country || null,
-              privateIdToken: r.private_id_token || null,
-              verified21Plus: Boolean(r.verified_21_plus),
-              authProvider: r.auth_provider || 'System Account'
-            };
-            const existingIdx = appState.users.findIndex(
-              u => u.id === mappedUser.id || u.username === mappedUser.username
-            );
-            if (existingIdx >= 0) {
-              appState.users[existingIdx] = {
-                ...appState.users[existingIdx],
-                ...mappedUser,
-                password: mappedUser.password || appState.users[existingIdx].password
-              };
-            } else {
-              appState.users.push(mappedUser);
-            }
-          });
-        }
-
-        // 2. Merge remote courses safely without wiping local courses or persistent videoUrls
-        if (coursesRes && Array.isArray(coursesRes.data)) {
-          coursesRes.data.forEach(r => {
-            if (!r || !r.id) return;
-            const remoteLessons = Array.isArray(r.lessons) ? r.lessons : [];
-            const existingIdx = appState.courses.findIndex(c => c.id === r.id);
-            const existingCourse = existingIdx >= 0 ? appState.courses[existingIdx] : null;
-
-            const mergedLessons = remoteLessons.map(rl => {
-              const localLes = existingCourse && Array.isArray(existingCourse.lessons)
-                ? existingCourse.lessons.find(ll => ll.id === rl.id)
-                : null;
-              const bestVideoUrl = (rl.videoUrl && !rl.videoUrl.startsWith('blob:'))
-                ? rl.videoUrl
-                : (localLes && localLes.videoUrl && !localLes.videoUrl.startsWith('blob:') ? localLes.videoUrl : '');
-              return {
-                ...(localLes || {}),
-                ...rl,
-                videoUrl: bestVideoUrl
-              };
-            });
-
-            // Preserve any local-only appended lessons not yet in remote row
-            if (existingCourse && Array.isArray(existingCourse.lessons)) {
-              existingCourse.lessons.forEach(ll => {
-                if (!mergedLessons.some(ml => ml.id === ll.id)) {
-                  mergedLessons.push(ll);
-                }
-              });
-            }
-
-            const mergedCourse = {
-              id: r.id,
-              teacherId: r.teacher_id,
-              teacherName: r.teacher_name,
-              subject: r.subject,
-              title: r.title,
-              description: r.description || '',
-              lessons: mergedLessons,
-              createdAt: r.created_at || (existingCourse && existingCourse.createdAt) || new Date().toISOString()
-            };
-
-            if (existingIdx >= 0) {
-              appState.courses[existingIdx] = mergedCourse;
-            } else {
-              appState.courses.push(mergedCourse);
-            }
-          });
-        }
-
-        // 3. Merge remote chat messages into appState.threads safely
-        if (messagesRes && Array.isArray(messagesRes.data)) {
-          messagesRes.data.forEach(m => {
-            if (!m || !m.id || !m.student_id || !m.teacher_id) return;
-            const threadId = m.thread_id || `thr_${m.student_id}_${m.teacher_id}`;
-            let thread = appState.threads.find(
-              t => t.id === threadId || (t.studentId === m.student_id && t.teacherId === m.teacher_id)
-            );
-            if (!thread) {
-              thread = {
-                id: threadId,
-                studentId: m.student_id,
-                studentName: m.student_name || 'Student',
-                teacherId: m.teacher_id,
-                teacherName: m.teacher_name || 'Teacher',
-                messages: []
-              };
-              appState.threads.push(thread);
-            }
-            if (!thread.messages.some(existingMsg => existingMsg.id === m.id)) {
-              thread.messages.push({
-                id: m.id,
-                senderId: m.sender_id,
-                senderName: m.sender_name || 'User',
-                senderRole: m.sender_role || 'student',
-                text: m.text || '',
-                time: m.time_label || (m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''),
-                createdAt: m.created_at || new Date().toISOString()
-              });
-            }
-          });
-        }
-
-        persistAppState();
-        refreshAllUI();
-        return true;
-      } catch (err) {
-        console.warn('hydrateFromCloud error (continuing with local state):', err);
-        return false;
-      } finally {
-        isHydratingCloud = false;
-      }
-    }
-
     function loadAppState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1436,7 +1221,7 @@ public async Task ExecuteSpecialUninstallAsync(
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       loadAppState();
-      hydrateFromCloud();
+      initSupabaseAuthListeners();
       const bar = document.getElementById('loadingBar');
       const status = document.getElementById('loadingStatus');
       const steps = [
@@ -1599,7 +1384,6 @@ public async Task ExecuteSpecialUninstallAsync(
         appState.users.push(newUser);
         appState.currentUserId = newUser.id;
         persistAppState();
-        upsertProfileToCloud(newUser);
         closeAuthModal();
         refreshAllUI();
         showToast(`Welcome, ${newUser.displayName}! Role permanently locked as ${newUser.role.toUpperCase()}.`);
@@ -1622,20 +1406,47 @@ public async Task ExecuteSpecialUninstallAsync(
 
       appState.currentUserId = user.id;
       persistAppState();
-      upsertProfileToCloud(user);
       closeAuthModal();
       refreshAllUI();
       showToast(`Signed in as ${user.displayName} (${user.role.toUpperCase()} — Role Locked).`);
     }
 
-    function startOAuthFlow(provider) {
+    async function startOAuthFlow(provider) {
+      document.getElementById('authErrorBanner').classList.add('hidden');
+
+      if (provider === 'Google' && supabaseClient && supabaseClient.auth) {
+        try {
+          const redirectTo = window.location.origin + window.location.pathname;
+          const { error } = await supabaseClient.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+              redirectTo
+            }
+          });
+          if (!error) {
+            showToast('Redirecting to Google sign-in...');
+            return;
+          }
+          console.warn('Supabase Google OAuth fallback:', error.message);
+        } catch (err) {
+          console.warn('Supabase Google OAuth exception fallback:', err);
+        }
+      }
+
       switchAuthTab('register');
       document.getElementById('regUsername').value = `${provider.toLowerCase()}_user_${Math.floor(100 + Math.random() * 899)}`;
       document.getElementById('regDisplayName').value = `${provider} Verified Learner`;
       showToast(`${provider} OAuth connected! Choose your permanent role below to complete sign-in.`);
     }
 
-    function signOutUser() {
+    async function signOutUser() {
+      if (supabaseClient && supabaseClient.auth) {
+        try {
+          await supabaseClient.auth.signOut();
+        } catch (err) {
+          console.warn('Supabase signOut notice:', err);
+        }
+      }
       appState.currentUserId = null;
       persistAppState();
       navigateTo('home');
@@ -1752,9 +1563,6 @@ public async Task ExecuteSpecialUninstallAsync(
         if (!isVerifiedTeacher && currentView === 'dashboard') {
           navigateTo('home');
         }
-
-        document.getElementById('interactiveAccessHint').textContent =
-          `Signed in as ${user.displayName} • Direct touch lab active`;
       } else {
         signedOutHeader.classList.remove('hidden');
         signedInHeader.classList.add('hidden');
@@ -1763,8 +1571,6 @@ public async Task ExecuteSpecialUninstallAsync(
         navTeacherBtn.style.display = 'none';
         mobileTeacherBtn.style.display = 'none';
         homeCardDashBtn.style.display = 'none';
-        document.getElementById('interactiveAccessHint').textContent =
-          'Sign in to save observations & open full video classes';
       }
 
       const teachers = appState.users.filter(u => u.role === 'teacher' && u.verified21Plus);
@@ -1791,13 +1597,10 @@ public async Task ExecuteSpecialUninstallAsync(
       ripples: []
     };
 
-    // Interactive Convex Mirror State:
-    // Mirror reflective arc spans vertical Y normalized [0.22 .. 0.62] on the front (left) side.
-    // If lightY > 0.62 (under the convex mirror), light passes underneath / hits the non-reflective underside and DOES NOT reflect.
     const convexMirrorState = {
       lampOn: true,
-      lightY: 0.38,          // Normalized vertical position of the laser/collimator source (0.16 .. 0.86)
-      mirrorCurvature: 1.0,  // Adjustable curvature factor
+      lightY: 0.38,
+      mirrorCurvature: 1.0,
       draggingLight: false,
       draggingMirror: false,
       dustMotes: Array.from({ length: 28 }, () => ({
@@ -1915,7 +1718,6 @@ public async Task ExecuteSpecialUninstallAsync(
         evt.preventDefault();
         const pos = getCanvasPointerPos(canvas, evt);
 
-        // Touch/drag on the left collimator lamp rail (x: 0.03..0.32) moves light vertically above or under the convex mirror
         if (pos.x >= 0.03 && pos.x <= 0.34) {
           convexMirrorState.draggingLight = true;
           convexMirrorState.lightY = Math.max(0.16, Math.min(0.84, pos.y));
@@ -1923,7 +1725,6 @@ public async Task ExecuteSpecialUninstallAsync(
           return;
         }
 
-        // Touching the convex mirror body toggles curvature or moves light into/out of the under-mirror zone
         if (pos.x >= 0.48 && pos.x <= 0.72 && pos.y >= 0.16 && pos.y <= 0.66) {
           convexMirrorState.draggingMirror = true;
           convexMirrorState.mirrorCurvature = convexMirrorState.mirrorCurvature > 1.15 ? 0.75 : 1.35;
@@ -1931,7 +1732,6 @@ public async Task ExecuteSpecialUninstallAsync(
           return;
         }
 
-        // Clicking anywhere else in the beam path moves the light source height directly to that Y level
         convexMirrorState.lightY = Math.max(0.16, Math.min(0.84, pos.y));
         updateConvexMirrorReadout();
       });
@@ -1951,8 +1751,6 @@ public async Task ExecuteSpecialUninstallAsync(
     }
 
     function isLightUnderConvexMirror() {
-      // The convex mirror's reflective front surface occupies vertical normalized span [0.20 .. 0.60].
-      // Whenever lightY > 0.60, the light beam is UNDER the convex mirror and does NOT reflect.
       return convexMirrorState.lightY > 0.60;
     }
 
@@ -2156,10 +1954,6 @@ public async Task ExecuteSpecialUninstallAsync(
       ctx.fill();
     }
 
-    // =========================================================================
-    // SCENE 2 RENDERER: CONVEX MIRROR REFLECTION BENCH
-    // If light is UNDER the convex mirror (lightY > mirrorBottomY), it does NOT reflect!
-    // =========================================================================
     function renderOpticsScene(ctx, w, h) {
       const bg = ctx.createRadialGradient(w * 0.45, h * 0.45, w * 0.05, w * 0.5, h * 0.5, w * 0.85);
       bg.addColorStop(0, '#0f172a');
@@ -2167,17 +1961,14 @@ public async Task ExecuteSpecialUninstallAsync(
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle optical table base & vertical guide post for the movable light emitter
       const tableY = h * 0.88;
       ctx.fillStyle = '#1e293b';
       ctx.fillRect(w * 0.04, tableY, w * 0.92, h * 0.045);
 
-      // Vertical sliding post on the left for the light emitter
       const postX = w * 0.14;
       ctx.fillStyle = '#334155';
       ctx.fillRect(postX - 3, h * 0.12, 6, tableY - h * 0.12);
 
-      // Floating dust motes
       ctx.fillStyle = 'rgba(255,255,255,0.22)';
       convexMirrorState.dustMotes.forEach(m => {
         m.x = (m.x + m.vx + 1) % 1;
@@ -2187,17 +1978,14 @@ public async Task ExecuteSpecialUninstallAsync(
         ctx.fill();
       });
 
-      // Convex Mirror geometry:
-      // Suspended on an upper optical bracket so there is open space UNDER the mirror (y > mirrorBotY)
       const mirrorTopY = h * 0.20;
       const mirrorBotY = h * 0.60;
       const mirrorMidY = (mirrorTopY + mirrorBotY) * 0.5;
       const mirrorHalfH = (mirrorBotY - mirrorTopY) * 0.5;
-      const mirrorEdgeX = w * 0.64; // Top & bottom anchor X of the convex arc
-      const bulgeDepth = w * 0.065 * convexMirrorState.mirrorCurvature; // Bulges outward toward the left (-X)
+      const mirrorEdgeX = w * 0.64;
+      const bulgeDepth = w * 0.065 * convexMirrorState.mirrorCurvature;
       const vertexX = mirrorEdgeX - bulgeDepth;
 
-      // Upper ceiling suspension rod holding the convex mirror above the table
       ctx.strokeStyle = '#475569';
       ctx.lineWidth = 4;
       ctx.beginPath();
@@ -2205,7 +1993,6 @@ public async Task ExecuteSpecialUninstallAsync(
       ctx.lineTo(mirrorEdgeX + 8, mirrorTopY + 8);
       ctx.stroke();
 
-      // Principal optical axis (dashed horizontal line through mirror vertex)
       ctx.save();
       ctx.setLineDash([5, 5]);
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
@@ -2216,7 +2003,6 @@ public async Task ExecuteSpecialUninstallAsync(
       ctx.stroke();
       ctx.restore();
 
-      // Virtual Focal Point (F) and Center of Curvature (C) behind the convex mirror
       const focalDist = w * (0.14 / convexMirrorState.mirrorCurvature);
       const focalX = vertexX + focalDist;
       const centerX = vertexX + focalDist * 2;
@@ -2235,7 +2021,6 @@ public async Task ExecuteSpecialUninstallAsync(
       ctx.fill();
       ctx.fillText('C', centerX - 4, mirrorMidY - 8);
 
-      // Draw Non-Reflective Opaque Backing & Hatching on the back (+X) side of the Convex Mirror
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(mirrorEdgeX, mirrorTopY);
@@ -2246,7 +2031,6 @@ public async Task ExecuteSpecialUninstallAsync(
       ctx.fillStyle = '#334155';
       ctx.fill();
 
-      // Hatch marks indicating non-reflective back coating
       ctx.strokeStyle = '#64748b';
       ctx.lineWidth = 1.5;
       for (let hy = mirrorTopY + 8; hy < mirrorBotY - 4; hy += 11) {
@@ -2259,7 +2043,6 @@ public async Task ExecuteSpecialUninstallAsync(
       }
       ctx.restore();
 
-      // Draw Polished Reflective Convex Front Surface (facing left toward the light source)
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(mirrorEdgeX, mirrorTopY);
@@ -2271,7 +2054,6 @@ public async Task ExecuteSpecialUninstallAsync(
       ctx.stroke();
       ctx.restore();
 
-      // Draw Movable Laser / Collimator Light Housing on the left rail
       const emitterY = h * convexMirrorState.lightY;
       const housingX = w * 0.08;
       const housingW = w * 0.12;
@@ -2285,28 +2067,21 @@ public async Task ExecuteSpecialUninstallAsync(
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Emitter aperture lens
       const nozzleX = housingX + housingW;
       ctx.fillStyle = isLightUnderConvexMirror() ? '#fda4af' : '#fef08a';
       ctx.beginPath();
       ctx.arc(nozzleX, emitterY, 4.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // Ray Tracing Physics:
-      // 3 parallel incident rays centered around emitterY
       const rayOffsets = [-10, 0, 10];
       const underMirror = isLightUnderConvexMirror();
 
       if (convexMirrorState.lampOn) {
         rayOffsets.forEach((dy) => {
           const rayY = emitterY + dy;
-
-          // Check whether this ray hits the vertical reflective aperture of the convex mirror [mirrorTopY .. mirrorBotY]
           const hitsReflectiveFront = !underMirror && rayY >= mirrorTopY && rayY <= mirrorBotY;
 
           if (!hitsReflectiveFront) {
-            // LIGHT IS UNDER THE MIRROR (OR ABOVE ITS APERTURE):
-            // Passes straight through underneath the mirror with ZERO reflection!
             const beamGrad = ctx.createLinearGradient(nozzleX, rayY, w * 0.94, rayY);
             beamGrad.addColorStop(0, 'rgba(251, 113, 133, 0.9)');
             beamGrad.addColorStop(1, 'rgba(251, 113, 133, 0.12)');
@@ -2317,12 +2092,9 @@ public async Task ExecuteSpecialUninstallAsync(
             ctx.lineTo(w * 0.94, rayY);
             ctx.stroke();
           } else {
-            // LIGHT HITS THE REFLECTIVE CONVEX FRONT SURFACE:
-            // Parabolic surface X at height rayY:
             const norm = (rayY - mirrorMidY) / mirrorHalfH;
             const hitX = vertexX + bulgeDepth * (norm * norm);
 
-            // 1. Incident ray from light emitter to convex mirror front surface
             ctx.strokeStyle = 'rgba(253, 224, 71, 0.92)';
             ctx.lineWidth = 2.5;
             ctx.beginPath();
@@ -2330,15 +2102,12 @@ public async Task ExecuteSpecialUninstallAsync(
             ctx.lineTo(hitX, rayY);
             ctx.stroke();
 
-            // Bright specular impact dot on mirror surface
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
             ctx.arc(hitX, rayY, 2.5, 0, Math.PI * 2);
             ctx.fill();
 
-            // 2. Reflected diverging ray:
-            // For a convex mirror, a ray parallel to the principal axis reflects directly away from the virtual focus (focalX, mirrorMidY)
-            const dx = hitX - focalX; // negative (points left)
+            const dx = hitX - focalX;
             const dyRef = rayY - mirrorMidY;
             const len = Math.hypot(dx, dyRef) || 1;
             const ux = dx / len;
@@ -2352,7 +2121,6 @@ public async Task ExecuteSpecialUninstallAsync(
             ctx.lineTo(hitX + ux * reflectDist, rayY + uy * reflectDist);
             ctx.stroke();
 
-            // 3. Dashed virtual ray extension behind the mirror converging to virtual focus F
             ctx.save();
             ctx.setLineDash([4, 4]);
             ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
@@ -2662,25 +2430,17 @@ public async Task ExecuteSpecialUninstallAsync(
       const resolvedOptWrong = optWrong || 'I need to review the video again';
 
       const lessonId = 'les_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-      let persistentCloudVideoUrl = '';
+      sessionVideoUrls[lessonId] = currentTeacherVideoUrl;
       if (currentDraftVideoFile instanceof Blob) {
         await saveVideoBlobToDB(lessonId, currentDraftVideoFile);
-        if (!silent) showToast('Uploading lesson video to cloud storage...');
-        persistentCloudVideoUrl = await uploadLessonVideoToCloud(
-          lessonId,
-          currentDraftVideoFile,
-          currentTeacherVideoLabel || 'Teacher_Lesson_Video.mp4'
-        );
       }
-      const resolvedPlayableUrl = persistentCloudVideoUrl || currentTeacherVideoUrl;
-      sessionVideoUrls[lessonId] = resolvedPlayableUrl;
 
       stagedLessons.push({
         id: lessonId,
         title: resolvedLessonTitle,
         summary: lessonSummary,
         captions: lessonCaptions,
-        videoUrl: resolvedPlayableUrl,
+        videoUrl: currentTeacherVideoUrl,
         videoLabel: currentTeacherVideoLabel || 'Teacher_Lesson_Video.mp4',
         videoSize: currentTeacherVideoSizeText,
         meaningBoxes: draftMeaningBoxes.filter(m => m.term.trim() || m.meaning.trim()),
@@ -2781,8 +2541,6 @@ public async Task ExecuteSpecialUninstallAsync(
         const appendedLessons = [...stagedLessons];
         deliveryEngine.enqueue(user.id, 'APPEND_COURSE_LESSONS', { courseId: existingCourse.id, count: appendedLessons.length }, () => {
           existingCourse.lessons.push(...appendedLessons);
-          persistAppState();
-          saveCourseToCloud(existingCourse);
           stagedLessons = [];
           renderStagedLessons();
           refreshAllUI();
@@ -2809,8 +2567,6 @@ public async Task ExecuteSpecialUninstallAsync(
 
       deliveryEngine.enqueue(user.id, 'PUBLISH_VIDEO_COURSE', newCourse, () => {
         appState.courses.unshift(newCourse);
-        persistAppState();
-        saveCourseToCloud(newCourse);
         stagedLessons = [];
         document.getElementById('dashCourseTitle').value = '';
         document.getElementById('dashCourseDescription').value = '';
@@ -2823,8 +2579,6 @@ public async Task ExecuteSpecialUninstallAsync(
     function renderTeacherDashboard() {
       const user = getCurrentUser();
       if (!user || user.role !== 'teacher') return;
-      document.getElementById('dashTeacherIdentity').textContent =
-        `${user.displayName} • ${user.idCountry} ID Verified (Private Encrypted CDN)`;
       renderDraftMeaningBoxes();
       renderStagedLessons();
 
@@ -3031,8 +2785,7 @@ public async Task ExecuteSpecialUninstallAsync(
       }
 
       const videoEl = document.getElementById('realLessonVideoEl');
-      const persistentCloudUrl = lesson.videoUrl && !lesson.videoUrl.startsWith('blob:') ? lesson.videoUrl : '';
-      const playableUrl = persistentCloudUrl || sessionVideoUrls[lesson.id] || lesson.videoUrl || await loadVideoBlobUrlFromDB(lesson.id);
+      const playableUrl = sessionVideoUrls[lesson.id] || lesson.videoUrl || await loadVideoBlobUrlFromDB(lesson.id);
       if (playableUrl) {
         videoEl.src = playableUrl;
       } else {
@@ -3174,18 +2927,15 @@ public async Task ExecuteSpecialUninstallAsync(
       const user = getCurrentUser();
       if (!user) return;
 
-      const notice = document.getElementById('chatRoleNotice');
       const studentBox = document.getElementById('studentNewThreadBox');
 
       if (user.role === 'student') {
-        notice.textContent = 'Student Mode: Send a message to any verified teacher and wait for their human reply.';
         studentBox.classList.remove('hidden');
         const teachers = appState.users.filter(u => u.role === 'teacher' && u.verified21Plus);
         const sel = document.getElementById('chatTeacherSelect');
         sel.innerHTML = '<option value="">Select a registered teacher...</option>' +
           teachers.map(t => `<option value="${t.id}">${escapeHtml(t.displayName)} (@${escapeHtml(t.username)})</option>`).join('');
       } else {
-        notice.textContent = 'Teacher Inbox Mode: Reply manually to student messages (Zero auto-responders).';
         studentBox.classList.add('hidden');
       }
 
@@ -3326,15 +3076,13 @@ public async Task ExecuteSpecialUninstallAsync(
         senderName: user.displayName,
         senderRole: user.role,
         text,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        createdAt: new Date().toISOString()
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
 
       input.value = '';
       deliveryEngine.enqueue(user.id, 'HUMAN_CHAT_MESSAGE', msg, () => {
         thread.messages.push(msg);
         persistAppState();
-        sendMessageToCloud(thread, msg);
         refreshAllUI();
         if (user.role === 'student') {
           showToast('Message sent! Waiting for the real teacher to sign in and reply manually.');
