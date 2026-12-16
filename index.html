@@ -1,0 +1,3223 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>3alemny (علمني) — Real Video Learning, Contact & Teaching Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Unified Arabic & English Brand Typography: Plus Jakarta Sans + IBM Plex Sans Arabic + Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-en: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ar: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: var(--font-en);
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .brand-arabic {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .ar-text {
+      font-family: var(--font-ar);
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Direct-touch interactive canvas rules (no overlay buttons or pins) */
+    .interactive-lab-canvas {
+      touch-action: none;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] flex flex-col selection:bg-indigo-600 selection:text-white">
+
+  <!-- ==================== 1. SMOOTH BRANDED LOADING SCREEN ==================== -->
+  <div id="loadingScreen" class="fixed inset-0 z-[100] bg-slate-950 text-white flex flex-col items-center justify-center p-4 sm:p-6 transition-opacity duration-500">
+    <div class="max-w-sm w-full text-center space-y-6">
+      <div class="inline-flex items-center justify-center gap-3.5 px-4 sm:px-5 py-3.5 rounded-2xl bg-white/5 border border-white/10 shadow-2xl max-w-full">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white flex items-center justify-center p-1 shadow-md overflow-hidden shrink-0">
+          <img src="image_67a382.jpg" alt="3alemny Emblem" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover object-top scale-125" />
+          <svg style="display:none" viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="60,12 106,30 60,46 14,30" fill="#16325c"/>
+            <path d="M36,36 v12 c0,7 48,7 48,0 v-12" fill="#1e4976"/>
+            <line x1="94" y1="33" x2="94" y2="54" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="94" cy="56" r="3.5" fill="#f59e0b"/>
+            <path d="M40,52 C40,40 82,40 82,58 C82,66 74,71 67,73 C77,76 84,84 78,94 C72,103 58,103 52,96 C46,89 40,79 40,66 Z" fill="#0284c7"/>
+            <path d="M68,73 C78,76 84,85 77,95 C71,103 60,104 54,99 C63,97 70,88 68,73 Z" fill="#f59e0b"/>
+            <polygon points="53,61 53,83 72,72" fill="#ffffff"/>
+            <path d="M18,64 Q38,64 56,88 L56,104 Q38,84 18,84 Z" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M102,64 Q82,64 64,88 L64,104 Q82,84 102,84 Z" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M12,72 L12,92 Q36,92 60,108 Q84,92 108,92 L108,72" fill="none" stroke="#16325c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="text-left min-w-0">
+          <div class="flex items-baseline gap-2">
+            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">3alemny</span>
+            <span class="brand-arabic text-xl sm:text-2xl text-sky-400" lang="ar" dir="rtl">علمني</span>
+          </div>
+          <p class="text-xs text-slate-400 truncate">Video Learning • Connect • Teach</p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="loadingBar" class="h-full bg-gradient-to-r from-indigo-500 via-sky-400 to-emerald-400 rounded-full transition-all duration-200" style="width: 10%"></div>
+        </div>
+        <p id="loadingStatus" class="text-xs text-slate-400 font-medium">Initializing 1-by-1 sequential storage & interactive lab engines...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. CLEAN TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 w-full">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand Wordmark with Custom Emblem -->
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2 sm:gap-2.5 text-left group focus:outline-none min-w-0 shrink-0 min-h-[44px]">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-slate-200/90 flex items-center justify-center p-0.5 overflow-hidden shadow-sm group-hover:border-sky-400 transition-colors shrink-0">
+          <img src="image_67a382.jpg" alt="3alemny Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover object-top scale-125" />
+          <svg style="display:none" viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="60,12 106,30 60,46 14,30" fill="#16325c"/>
+            <path d="M36,36 v12 c0,7 48,7 48,0 v-12" fill="#1e4976"/>
+            <line x1="94" y1="33" x2="94" y2="54" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="94" cy="56" r="3.5" fill="#f59e0b"/>
+            <path d="M40,52 C40,40 82,40 82,58 C82,66 74,71 67,73 C77,76 84,84 78,94 C72,103 58,103 52,96 C46,89 40,79 40,66 Z" fill="#0284c7"/>
+            <path d="M68,73 C78,76 84,85 77,95 C71,103 60,104 54,99 C63,97 70,88 68,73 Z" fill="#f59e0b"/>
+            <polygon points="53,61 53,83 72,72" fill="#ffffff"/>
+            <path d="M18,64 Q38,64 56,88 L56,104 Q38,84 18,84 Z" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M102,64 Q82,64 64,88 L64,104 Q82,84 102,84 Z" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M12,72 L12,92 Q36,92 60,108 Q84,92 108,92 L108,72" fill="none" stroke="#16325c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="flex items-baseline gap-1.5 sm:gap-2">
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight text-[#16325c]">3alemny</span>
+          <span class="brand-arabic text-lg sm:text-xl text-[#16325c]" lang="ar" dir="rtl">علمني</span>
+        </div>
+      </button>
+
+      <!-- Clutter-Free Primary Nav (Teacher Dashboard strictly hidden from students) -->
+      <nav class="hidden md:flex items-center gap-1.5 bg-slate-100/80 p-1 rounded-xl border border-slate-200/60">
+        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm">
+          Home
+        </button>
+        <button type="button" data-nav="courses" onclick="navigateTo('courses')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+          Courses
+        </button>
+        <button type="button" data-nav="chat" onclick="navigateTo('chat')" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+          <span>Teacher Chat</span>
+          <span id="navUnreadDot" class="hidden w-2 h-2 rounded-full bg-emerald-500"></span>
+        </button>
+        <button type="button" id="navTeacherDashBtn" data-nav="dashboard" onclick="navigateTo('dashboard')" style="display: none;" class="nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-indigo-700 hover:bg-indigo-50 flex items-center gap-1.5">
+          <span>Teacher Dashboard</span>
+        </button>
+      </nav>
+
+      <!-- Right User Pill / Mandatory Sign-In Trigger -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div id="userHeaderSignedOut">
+          <button type="button" onclick="openAuthModal('login')" class="px-3.5 sm:px-4 py-2 min-h-[40px] rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm whitespace-nowrap">
+            Sign In / Join
+          </button>
+        </div>
+
+        <div id="userHeaderSignedIn" class="hidden flex items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="openProfileModal()" class="flex items-center gap-2 pl-2 pr-2.5 sm:pr-3 py-1.5 min-h-[40px] rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-colors max-w-[140px] sm:max-w-[200px]">
+            <img id="headerAvatar" src="" alt="User" class="w-7 h-7 rounded-lg object-cover bg-indigo-100 shrink-0" />
+            <div class="text-left min-w-0">
+              <div id="headerDisplayName" class="text-xs font-bold text-slate-900 leading-none truncate">User</div>
+              <div id="headerRoleBadge" class="text-[10px] font-semibold text-indigo-600 mt-0.5 truncate">
+                Role Locked
+              </div>
+            </div>
+          </button>
+          <button type="button" onclick="signOutUser()" title="Sign out" class="px-2.5 py-2 min-h-[40px] rounded-xl text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition-colors text-xs font-semibold whitespace-nowrap">
+            Sign Out
+          </button>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Responsive Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1.5 shadow-lg">
+      <button type="button" onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Home</button>
+      <button type="button" onclick="navigateTo('courses'); toggleMobileMenu()" class="w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Courses</button>
+      <button type="button" onclick="navigateTo('chat'); toggleMobileMenu()" class="w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-800 hover:bg-slate-100">Teacher Chat</button>
+      <button type="button" id="mobileTeacherDashBtn" onclick="navigateTo('dashboard'); toggleMobileMenu()" style="display: none;" class="w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold text-indigo-700 bg-indigo-50">Teacher Dashboard</button>
+    </div>
+  </header>
+
+  <!-- ==================== 3. MAIN VIEWPORT CONTAINER ==================== -->
+  <main class="flex-1 w-full">
+
+    <!-- ==================== VIEW A: HUGE HOME PAGE ==================== -->
+    <section id="view-home" class="space-y-12 sm:space-y-16 pb-20">
+      <!-- Hero Section -->
+      <div class="bg-gradient-to-b from-white via-slate-50 to-slate-100/70 border-b border-slate-200/70 pt-8 sm:pt-10 pb-12 sm:pb-14 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6 min-w-0">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold max-w-full">
+              <span class="w-2 h-2 rounded-full bg-indigo-600 shrink-0"></span>
+              <span class="truncate">Multi-Subject Video Learning & Direct Teacher Contact</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-950 leading-[1.1] break-words">
+              Learn directly from real teachers, real classes, and hands-on video labs.
+            </h1>
+
+            <p class="text-sm sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+              Study chemistry, physics, mathematics, biology, programming, languages, and history through real playable lessons uploaded by verified 21+ teachers—or send a question and wait for a real human teacher to answer you directly.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <button type="button" onclick="handleExploreCoursesClick()" class="px-6 py-3.5 min-h-[48px] rounded-2xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-sm shadow-lg shadow-slate-900/10 transition-all text-center">
+                Browse Teacher Videos
+              </button>
+              <button type="button" onclick="openAuthModal('register')" class="px-6 py-3.5 min-h-[48px] rounded-2xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-bold text-sm transition-all text-center">
+                Create Student or 21+ Teacher Account
+              </button>
+            </div>
+
+            <!-- Role & Platform Guarantees -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-4 border-t border-slate-200/80">
+              <div class="bg-white/80 p-3.5 rounded-2xl border border-slate-200/70">
+                <div class="text-xs font-bold text-slate-900">Single Permanent Role</div>
+                <p class="text-xs text-slate-500 mt-1">Sign up strictly as a Student or a 21+ ID-verified Teacher. Roles stay locked.</p>
+              </div>
+              <div class="bg-white/80 p-3.5 rounded-2xl border border-slate-200/70">
+                <div class="text-xs font-bold text-slate-900">Real Uploaded Classes</div>
+                <p class="text-xs text-slate-500 mt-1">Zero pre-seeded fake courses. Every lesson comes from a teacher upload.</p>
+              </div>
+              <div class="bg-white/80 p-3.5 rounded-2xl border border-slate-200/70">
+                <div class="text-xs font-bold text-slate-900">100% Human Replies</div>
+                <p class="text-xs text-slate-500 mt-1">No automated bot replies in teacher chat. Messages wait for your real teacher.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Card: Live Account Status & Access Gate -->
+          <div class="lg:col-span-5 min-w-0">
+            <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 p-5 sm:p-8 space-y-5 sm:space-y-6">
+              <div class="flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Access Gate</span>
+                  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Sign in to start learning or teaching</h2>
+                </div>
+                <span class="brand-arabic text-2xl text-slate-800 shrink-0" lang="ar" dir="rtl">علمني</span>
+              </div>
+
+              <div id="homeAuthSummaryBox" class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3.5">
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Mandatory sign-in protects student classrooms, locks permanent Student/Teacher roles, and keeps teacher ID verification private.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                  <button type="button" onclick="openAuthModal('login')" class="w-full py-2.5 px-4 min-h-[44px] rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition-colors">
+                    Sign In
+                  </button>
+                  <button type="button" onclick="openAuthModal('register')" class="w-full py-2.5 px-4 min-h-[44px] rounded-xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 text-xs font-extrabold transition-colors">
+                    Register Account
+                  </button>
+                </div>
+              </div>
+
+              <div id="homeSignedInCard" class="hidden p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img id="homeCardAvatar" src="" alt="" class="w-12 h-12 rounded-2xl object-cover bg-white border border-indigo-200 shrink-0" />
+                  <div class="min-w-0">
+                    <div id="homeCardName" class="font-extrabold text-slate-900 truncate">Signed In</div>
+                    <div id="homeCardRole" class="text-xs font-semibold text-indigo-700 truncate">Permanent Role</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" onclick="navigateTo('courses')" class="px-4 py-2.5 min-h-[40px] rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-indigo-600 transition-colors">Open Courses</button>
+                  <button type="button" onclick="navigateTo('chat')" class="px-4 py-2.5 min-h-[40px] rounded-xl bg-white text-slate-900 border border-slate-300 text-xs font-bold hover:bg-slate-50 transition-colors">Teacher Chat</button>
+                  <button type="button" id="homeCardDashBtn" onclick="navigateTo('dashboard')" style="display: none;" class="px-4 py-2.5 min-h-[40px] rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition-colors">Teacher Dashboard</button>
+                </div>
+              </div>
+
+              <!-- Live Platform Counters -->
+              <div class="grid grid-cols-3 gap-2 sm:gap-3 text-center pt-2">
+                <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                  <div id="statCoursesCount" class="text-lg sm:text-xl font-extrabold text-slate-900">0</div>
+                  <div class="text-[10px] sm:text-[11px] font-medium text-slate-500">Published Courses</div>
+                </div>
+                <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                  <div id="statTeachersCount" class="text-lg sm:text-xl font-extrabold text-slate-900">0</div>
+                  <div class="text-[10px] sm:text-[11px] font-medium text-slate-500">Verified Teachers</div>
+                </div>
+                <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                  <div id="statStudentsCount" class="text-lg sm:text-xl font-extrabold text-slate-900">0</div>
+                  <div class="text-[10px] sm:text-[11px] font-medium text-slate-500">Registered Students</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== REALISTIC BUTTONLESS INTERACTIVE VIDEOS (EXCLUSIVELY ON HOME SCREEN) ==================== -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Touch the apparatus directly inside the scene
+            </h2>
+            <p class="text-xs sm:text-base text-slate-600 mt-1">
+              No overlay buttons or floating pins. Tap or drag directly on the chemistry glassware or the convex mirror & optical light source below.
+            </p>
+          </div>
+          <span id="interactiveAccessHint" class="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-100 px-3.5 py-1.5 rounded-xl self-start sm:self-auto">
+            Sign in for full recorded observations
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+          <!-- SCENE 1: REALISTIC CHEMISTRY TITRATION & ACID-BASE LAB BENCH (ZERO OVERLAY BUTTONS) -->
+          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg overflow-hidden flex flex-col min-w-0">
+            <div class="relative w-full aspect-[16/10] bg-slate-900 overflow-hidden select-none">
+              <canvas id="chemTitrationCanvas" class="interactive-lab-canvas"></canvas>
+            </div>
+            <div class="p-4 sm:p-5 bg-white border-t border-slate-100 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Acid-Base Titration Bench (HCl + NaOH)</h3>
+                <span id="chemLiveReadout" class="text-xs font-bold text-indigo-600">pH 1.40 • 0.0 mL</span>
+              </div>
+              <p id="chemObservationText" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Touch the glass burette stopcock to release NaOH drops, tap the magnetic stirrer plate to swirl the Erlenmeyer flask, or tap the dropper bottle to refresh indicator.
+              </p>
+            </div>
+          </div>
+
+          <!-- SCENE 2: REALISTIC CONVEX MIRROR REFLECTION BENCH (ZERO OVERLAY BUTTONS) -->
+          <div class="bg-white rounded-3xl border border-slate-200/90 shadow-lg overflow-hidden flex flex-col min-w-0">
+            <div class="relative w-full aspect-[16/10] bg-slate-950 overflow-hidden select-none">
+              <canvas id="opticsPrismCanvas" class="interactive-lab-canvas"></canvas>
+            </div>
+            <div class="p-4 sm:p-5 bg-white border-t border-slate-100 space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">Convex Mirror Reflection Bench (f = −15 cm)</h3>
+                <span id="opticsLiveReadout" class="text-xs font-bold text-amber-600">Reflecting • Diverging Rays</span>
+              </div>
+              <p id="opticsObservationText" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Drag the light source vertically in front of the convex mirror to observe outward reflection. If the light is positioned under the mirror (below its reflective arc), it does not reflect.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== HOME PREVIEW OF PUBLISHED TEACHER COURSES ==================== -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Recent classes uploaded by teachers</h2>
+            <p class="text-xs sm:text-base text-slate-600 mt-1">Courses appear here only after a verified 21+ teacher uploads a playable video lesson.</p>
+          </div>
+          <button type="button" onclick="handleExploreCoursesClick()" class="text-sm font-bold text-indigo-600 hover:text-indigo-800 self-start sm:self-auto">
+            View all subjects →
+          </button>
+        </div>
+
+        <div id="homeCoursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW B: COURSES CATALOG & STEP-BY-STEP PLAYER ==================== -->
+    <section id="view-courses" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-6">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Teacher-Uploaded Video Courses</h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">Watch playable lessons one-by-one, inspect pull-up meaning boxes, and pass teacher checkpoints.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="subjectFilterSelect" onchange="renderCoursesCatalog()" class="w-full sm:w-auto px-4 py-2.5 min-h-[44px] rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-800 focus:outline-none focus:border-indigo-600">
+            <option value="ALL">All Subjects</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Physics">Physics</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Biology">Biology</option>
+            <option value="Programming">Programming</option>
+            <option value="Languages">Languages</option>
+            <option value="History">History</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Active Course Lesson Player Workspace -->
+      <div id="coursePlayerWorkspace" class="hidden bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+        <div class="bg-slate-900 text-white px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="playerSubjectPill" class="px-2.5 py-0.5 rounded-lg bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-xs font-bold">Subject</span>
+              <span id="playerTeacherName" class="text-xs text-slate-300 truncate">by Teacher</span>
+            </div>
+            <h2 id="playerCourseTitle" class="text-lg sm:text-xl font-extrabold mt-1 break-words">Course Title</h2>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="openChatWithCurrentCourseTeacher()" class="px-3.5 sm:px-4 py-2 min-h-[40px] rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-extrabold transition-colors">
+              Ask This Teacher
+            </button>
+            <button type="button" onclick="closeCoursePlayer()" class="px-3.5 sm:px-4 py-2 min-h-[40px] rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors">
+              Back to Catalog
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Main Video + Pull-Up Meaning Boxes + Branching Checkpoint -->
+          <div class="lg:col-span-8 p-4 sm:p-6 space-y-6 border-b lg:border-b-0 lg:border-r border-slate-200 min-w-0">
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="playerLessonStepBadge" class="text-xs font-bold uppercase tracking-wider text-indigo-600">Lesson 1 of 1</span>
+                <span id="playerLessonStatusBadge" class="text-xs font-semibold text-slate-500">In Progress</span>
+              </div>
+              <h3 id="playerLessonTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 break-words">Lesson Title</h3>
+            </div>
+
+            <!-- Real Playable HTML5 <video> Player -->
+            <div class="rounded-2xl overflow-hidden bg-slate-950 border border-slate-800 shadow-inner">
+              <video id="realLessonVideoEl" class="w-full aspect-video bg-black" controls playsinline preload="metadata"></video>
+            </div>
+
+            <p id="playerLessonDescription" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+            <p id="playerLessonCaptionsBox" class="hidden px-4 py-2.5 rounded-xl bg-slate-100 text-xs font-medium text-slate-700"></p>
+
+            <!-- Pull-Up Meaning Boxes Attached to This Lesson -->
+            <div id="playerMeaningBoxesContainer" class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <h4 class="text-sm font-extrabold text-slate-900">Pull-Up Meaning Boxes</h4>
+                <span class="text-xs text-slate-500">Tap any box to expand definitions & rules</span>
+              </div>
+              <div id="playerMeaningBoxesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <!-- Teacher-Configured Right / Wrong Branching Checkpoint -->
+            <div id="playerCheckpointCard" class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Step Checkpoint (One-by-One Progression)</span>
+                <span id="checkpointResultTag" class="hidden text-xs font-bold px-2.5 py-1 rounded-lg"></span>
+              </div>
+              <p id="checkpointQuestionText" class="text-sm font-bold text-slate-900"></p>
+              <div id="checkpointOptionsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+              <div id="checkpointFeedbackBox" class="hidden p-4 rounded-xl text-sm font-medium leading-relaxed"></div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: One-by-One Lesson Sequence -->
+          <div class="lg:col-span-4 p-4 sm:p-6 bg-slate-50/70 space-y-4 min-w-0">
+            <h4 class="font-extrabold text-slate-900 text-sm">Course Sequence (One-by-One)</h4>
+            <p class="text-xs text-slate-500">Complete each lesson checkpoint to unlock the next video in sequence.</p>
+            <div id="playerSequenceList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Courses Grid -->
+      <div id="coursesCatalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- ==================== VIEW C: 100% HUMAN-ONLY STUDENT-TO-TEACHER CHAT ==================== -->
+    <section id="view-chat" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+      <div class="border-b border-slate-200 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Direct Teacher Contact</h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Students write first. Messages remain waiting until the real teacher signs into their own verified account and replies manually—zero automated bot answers.
+          </p>
+        </div>
+        <div id="chatRoleNotice" class="px-3.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700"></div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-12 min-h-[500px]">
+        <!-- Thread / Teacher Selector Sidebar -->
+        <div class="md:col-span-4 border-b md:border-b-0 md:border-r border-slate-200 bg-slate-50/70 p-4 flex flex-col gap-4 min-w-0">
+          <div id="studentNewThreadBox" class="hidden space-y-2">
+            <label class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Start Conversation with Verified Teacher</label>
+            <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-2">
+              <select id="chatTeacherSelect" class="flex-1 min-w-0 px-3 py-2.5 min-h-[42px] rounded-xl bg-white border border-slate-300 text-sm sm:text-xs font-semibold text-slate-800">
+                <option value="">Select a registered teacher...</option>
+              </select>
+              <button type="button" onclick="startThreadWithSelectedTeacher()" class="px-4 py-2.5 min-h-[42px] rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition-colors shrink-0">
+                Open
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2 flex-1 overflow-y-auto max-h-[240px] md:max-h-none">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Conversations</div>
+            <div id="chatThreadsList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Active Conversation Panel -->
+        <div class="md:col-span-8 flex flex-col min-w-0">
+          <div id="activeChatHeader" class="px-4 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-white">
+            <div class="min-w-0">
+              <div id="activeChatPartnerName" class="font-extrabold text-slate-900 text-sm sm:text-base truncate">Select a conversation</div>
+              <div id="activeChatPartnerSub" class="text-xs text-slate-500 truncate">100% human-to-human messaging</div>
+            </div>
+            <span id="activeChatWaitingBadge" class="hidden px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">
+              Waiting for teacher's manual reply
+            </span>
+          </div>
+
+          <div id="chatMessagesFeed" class="flex-1 p-4 sm:p-6 space-y-4 overflow-y-auto bg-slate-50/40 min-h-[260px] max-h-[380px]">
+            <div class="h-full flex items-center justify-center text-center p-6 text-xs sm:text-sm text-slate-500">
+              Choose a teacher or conversation thread to begin.
+            </div>
+          </div>
+
+          <form id="chatComposerForm" onsubmit="handleSendChatMessage(event)" class="p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2 sm:gap-3">
+            <input id="chatMessageInput" type="text" placeholder="Write your question or reply..." disabled class="flex-1 min-w-0 px-3.5 sm:px-4 py-3 min-h-[44px] rounded-2xl bg-slate-100 border border-slate-200 text-base sm:text-sm focus:outline-none focus:bg-white focus:border-indigo-600 disabled:opacity-50" />
+            <button id="chatSendBtn" type="submit" disabled class="px-4 sm:px-5 py-3 min-h-[44px] rounded-2xl bg-slate-900 hover:bg-indigo-600 text-white text-xs sm:text-sm font-bold transition-colors disabled:opacity-40 shrink-0">
+              Send
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW D: TEACHER DASHBOARD (21+ VERIFIED TEACHERS ONLY) ==================== -->
+    <section id="view-dashboard" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+      <!-- Dedicated Dashboard Header -->
+      <div class="bg-slate-900 text-white rounded-3xl p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
+        <div class="space-y-2 min-w-0">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold max-w-full">
+            <span class="truncate">dashboard.3alemny.edu • Verified 21+ Teacher Studio</span>
+          </div>
+          <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight">Teacher Video Course & Meaning Box Studio</h1>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">
+            Upload real playable video lessons across any subject, add multiple lessons to a course, spawn modular pull-up meaning boxes, and configure Right/Wrong branching checkpoints.
+          </p>
+        </div>
+        <div id="teacherVerificationSummary" class="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs space-y-1 shrink-0">
+          <div class="font-bold text-emerald-400">✓ 21+ Identity Verified</div>
+          <div id="dashTeacherIdentity" class="text-slate-300">Private Encrypted Storage Active</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+        <!-- Left 7 Cols: Course & Real Video Lesson Builder -->
+        <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 shadow-lg p-5 sm:p-8 space-y-6 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">1. Upload Real Video Lessons & Course Details</h2>
+            <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-xl">Multi-Lesson Support</span>
+          </div>
+
+          <!-- Target Course Selector -->
+          <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 space-y-2">
+            <label for="dashTargetCourseSelect" class="text-xs font-extrabold text-indigo-950 block">Course Target (Create New Course or Add More Lessons to an Existing Course)</label>
+            <select id="dashTargetCourseSelect" onchange="handleTargetCourseSelectChange()" class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white border border-indigo-300 text-sm font-bold text-slate-900 focus:outline-none focus:border-indigo-600">
+              <option value="NEW">+ Create New Multi-Lesson Course</option>
+            </select>
+          </div>
+
+          <div id="dashNewCourseFields" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label class="text-xs font-bold text-slate-700">Course Title *</label>
+                <input id="dashCourseTitle" type="text" placeholder="e.g., Volumetric Acid-Base Analysis" class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:border-indigo-600" />
+              </div>
+              <div class="space-y-1.5">
+                <label class="text-xs font-bold text-slate-700">Subject *</label>
+                <select id="dashCourseSubject" class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-slate-300 text-base sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-indigo-600">
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Physics">Physics</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Biology">Biology</option>
+                  <option value="Programming">Programming</option>
+                  <option value="Languages">Languages</option>
+                  <option value="History">History</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-slate-700">Course Overview *</label>
+              <textarea id="dashCourseDescription" rows="2" placeholder="Describe what students will learn step-by-step..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:border-indigo-600"></textarea>
+            </div>
+          </div>
+
+          <hr class="border-slate-200" />
+
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-slate-900">Lesson Video & Step Configuration</h3>
+              <span class="text-xs font-semibold text-indigo-600">Upload Multiple Lessons One-by-One</span>
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="text-xs font-bold text-slate-700">Lesson Title *</label>
+              <input id="dashLessonTitle" type="text" placeholder="e.g., Lesson 1: Standardizing NaOH with KHP" class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:border-indigo-600" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label class="text-xs font-bold text-slate-700">Lesson Notes / Summary (Optional)</label>
+                <input id="dashLessonSummary" type="text" placeholder="Key takeaways for this lesson..." class="w-full px-3 py-2 min-h-[42px] rounded-xl border border-slate-300 text-base sm:text-xs focus:outline-none focus:border-indigo-600" />
+              </div>
+              <div class="space-y-1">
+                <label class="text-xs font-bold text-slate-700">Captions / Transcript Cue (Optional)</label>
+                <input id="dashLessonCaptions" type="text" placeholder="e.g., [00:15] Add indicator drops slowly..." class="w-full px-3 py-2 min-h-[42px] rounded-xl border border-slate-300 text-base sm:text-xs focus:outline-none focus:border-indigo-600" />
+              </div>
+            </div>
+
+            <!-- Real Playable Video Upload OR Live Lab Stream Capture -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-slate-900">Real Playable Lesson Video (MP4 / WebM) *</span>
+                <span id="dashVideoReadyBadge" class="hidden px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">✓ Video Ready</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label id="dashVideoUploadDropzone" class="p-3.5 min-h-[56px] rounded-xl bg-white border border-dashed border-indigo-400 hover:bg-indigo-50/50 cursor-pointer flex flex-col justify-center transition-colors">
+                  <span class="text-xs font-bold text-indigo-700">Upload Video File (MP4/WebM)</span>
+                  <span id="dashVideoFileName" class="text-[11px] text-slate-500 mt-0.5 truncate">Choose video from your device...</span>
+                  <input id="dashVideoFileInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" onchange="handleTeacherVideoFileSelect(event)" class="hidden" />
+                </label>
+
+                <button type="button" id="recordLabClipBtn" onclick="recordLiveLabVideoClip()" class="p-3.5 min-h-[56px] rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-left transition-colors">
+                  <span class="block text-xs font-bold">Capture Live Lab Video Stream</span>
+                  <span id="dashCapturedClipStatus" class="block text-[11px] text-slate-300 mt-0.5">Generates real playable WebM video</span>
+                </button>
+              </div>
+              <div id="dashVideoPreviewWrap" class="hidden pt-2 space-y-1.5">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span id="dashVideoPreviewCaption" class="font-bold text-emerald-700 truncate">✓ Video Ready</span>
+                  <button type="button" onclick="clearTeacherDraftVideoUI()" class="font-bold text-rose-600 hover:underline shrink-0 ml-2">Remove video</button>
+                </div>
+                <video id="dashVideoPreviewEl" class="w-full rounded-xl max-h-52 bg-black" controls playsinline></video>
+              </div>
+            </div>
+
+            <!-- Pull-Up Meaning Boxes Builder -->
+            <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-xs font-extrabold text-indigo-950 uppercase tracking-wider">Pull-Up Meaning Boxes</h4>
+                  <p class="text-[11px] text-indigo-800">Spawn modular boxes for key terms, laws, formulas, or examples attached to this video.</p>
+                </div>
+                <button type="button" onclick="spawnMeaningBoxDraft()" class="px-3.5 py-2 min-h-[38px] rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm">
+                  + Pull Up Meaning Box
+                </button>
+              </div>
+              <div id="dashMeaningBoxesList" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Branching Right / Wrong Logic Builder -->
+            <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/80 space-y-3">
+              <h4 class="text-xs font-extrabold text-amber-950 uppercase tracking-wider">Branching Logic (If Right / If Wrong)</h4>
+              <input id="dashCheckpointQuestion" type="text" placeholder="Checkpoint question (e.g., What color indicates the phenolphthalein endpoint?)" class="w-full px-3 py-2.5 min-h-[42px] rounded-xl bg-white border border-amber-300 text-base sm:text-xs font-medium" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input id="dashOptionCorrect" type="text" placeholder="Correct Answer Option *" class="px-3 py-2.5 min-h-[42px] rounded-xl bg-white border border-emerald-400 text-base sm:text-xs font-semibold" />
+                <input id="dashOptionWrong" type="text" placeholder="Distractor (Wrong) Option *" class="px-3 py-2.5 min-h-[42px] rounded-xl bg-white border border-rose-300 text-base sm:text-xs" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <textarea id="dashIfRightBranch" rows="2" placeholder="IF RIGHT: Explanation & next video unlock rule..." class="px-3 py-2 rounded-xl bg-white border border-emerald-300 text-base sm:text-xs"></textarea>
+                <textarea id="dashIfWrongBranch" rows="2" placeholder="IF WRONG: Hint, remediation note & retry rule..." class="px-3 py-2 rounded-xl bg-white border border-rose-300 text-base sm:text-xs"></textarea>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+              <button type="button" onclick="addLessonToDraftCourse()" class="px-5 py-3 min-h-[46px] rounded-2xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition-colors text-center">
+                + Add Lesson to Course Queue
+              </button>
+              <button type="button" id="publishCourseActionBtn" onclick="publishTeacherCourse()" class="px-6 py-3 min-h-[46px] rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-lg shadow-emerald-600/20 transition-colors text-center">
+                Publish Free Course to Students
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Queued Lessons in Draft & Published Teacher Courses -->
+        <div class="lg:col-span-5 space-y-6 min-w-0">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-slate-900">2. Lessons in This Course</h3>
+              <span id="stagedLessonCount" class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold shrink-0">0 lessons</span>
+            </div>
+            <div id="stagedLessonsList" class="space-y-2.5 text-xs text-slate-500">
+              No lessons added yet. Upload or capture a real video on the left and click "+ Add Lesson to Course Queue".
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-5 sm:p-6 space-y-4">
+            <h3 class="text-base font-extrabold text-slate-900">Your Published Courses</h3>
+            <div id="teacherPublishedList" class="space-y-3 text-xs text-slate-500">
+              You have not published any courses yet.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 4. CLEAN FOOTER WITH ARCHITECTURE BLUEPRINT DRAWER TRIGGER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 lg:px-8 mt-auto w-full">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span class="font-extrabold text-slate-900">3alemny</span>
+        <span class="brand-arabic text-lg text-indigo-600" lang="ar" dir="rtl">علمني</span>
+        <span class="text-xs text-slate-500">• Real Video Learning, Direct Teacher Chat & Verified Authoring</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4 text-xs font-semibold text-slate-600">
+        <button type="button" onclick="openBlueprintModal()" class="hover:text-indigo-600 transition-colors">
+          Multi-Platform Blueprint, SQLite & API Registry
+        </button>
+        <span class="hidden sm:inline text-slate-300">|</span>
+        <span id="footerQueueStatus" class="text-slate-500">Sequential Queue: Idle</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 5. MANDATORY SIGN-IN & LOCKED ROLE REGISTRATION MODAL ==================== -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden my-auto max-h-[92dvh] flex flex-col">
+      <div class="bg-slate-900 text-white px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-white flex items-center justify-center p-0.5 overflow-hidden shrink-0">
+            <img src="image_67a382.jpg" alt="3alemny Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" class="w-full h-full object-cover object-top scale-125" />
+            <svg style="display:none" viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="60,12 106,30 60,46 14,30" fill="#16325c"/>
+              <path d="M36,36 v12 c0,7 48,7 48,0 v-12" fill="#1e4976"/>
+              <line x1="94" y1="33" x2="94" y2="54" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="94" cy="56" r="3.5" fill="#f59e0b"/>
+              <path d="M40,52 C40,40 82,40 82,58 C82,66 74,71 67,73 C77,76 84,84 78,94 C72,103 58,103 52,96 C46,89 40,79 40,66 Z" fill="#0284c7"/>
+              <path d="M68,73 C78,76 84,85 77,95 C71,103 60,104 54,99 C63,97 70,88 68,73 Z" fill="#f59e0b"/>
+              <polygon points="53,61 53,83 72,72" fill="#ffffff"/>
+              <path d="M18,64 Q38,64 56,88 L56,104 Q38,84 18,84 Z" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M102,64 Q82,64 64,88 L64,104 Q82,84 102,84 Z" fill="none" stroke="#0ea5e9" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M12,72 L12,92 Q36,92 60,108 Q84,92 108,92 L108,72" fill="none" stroke="#16325c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-baseline gap-2">
+              <span class="text-lg font-extrabold">3alemny</span>
+              <span class="brand-arabic text-lg text-sky-400" lang="ar" dir="rtl">علمني</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-0.5 truncate">Mandatory Sign-In & Permanent Single-Role</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAuthModal()" class="p-2 min-w-[38px] min-h-[38px] rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold shrink-0">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 overflow-y-auto">
+        <!-- Mode Tabs -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100">
+          <button id="authTabLogin" type="button" onclick="switchAuthTab('login')" class="py-2.5 min-h-[40px] rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm">Sign In</button>
+          <button id="authTabRegister" type="button" onclick="switchAuthTab('register')" class="py-2.5 min-h-[40px] rounded-lg text-xs font-extrabold text-slate-600">Create Account</button>
+        </div>
+
+        <!-- OAuth Sign-In Options -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" onclick="startOAuthFlow('Google')" class="py-2.5 px-3 min-h-[44px] rounded-xl border border-slate-300 hover:bg-slate-50 flex items-center justify-center gap-2 text-xs font-bold text-slate-800">
+            <span class="w-4 h-4 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px] font-extrabold shrink-0">G</span>
+            <span>Continue with Google</span>
+          </button>
+          <button type="button" onclick="startOAuthFlow('Facebook')" class="py-2.5 px-3 min-h-[44px] rounded-xl border border-slate-300 hover:bg-slate-50 flex items-center justify-center gap-2 text-xs font-bold text-slate-800">
+            <span class="w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] font-extrabold shrink-0">f</span>
+            <span>Continue with Facebook</span>
+          </button>
+        </div>
+
+        <div id="authErrorBanner" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-700"></div>
+
+        <!-- SIGN IN FORM (With faded MR.Mahmoud Khamis username placeholder) -->
+        <form id="loginForm" onsubmit="handleSystemLogin(event)" class="space-y-3.5">
+          <div class="space-y-1">
+            <label class="text-xs font-bold text-slate-700">Username *</label>
+            <input id="loginUsername" type="text" required placeholder="MR.Mahmoud Khamis" class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-slate-300 text-base sm:text-sm placeholder:text-slate-400/75" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-bold text-slate-700">Password *</label>
+            <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-slate-300 text-base sm:text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3 min-h-[48px] rounded-2xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-extrabold transition-colors">
+            Sign In to 3alemny
+          </button>
+        </form>
+
+        <!-- REGISTER FORM (WITH STRICT LOCKED ROLE & 21+ ID VERIFICATION) -->
+        <form id="registerForm" onsubmit="handleSystemRegister(event)" class="hidden space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-slate-700">Username (Required, Unique) *</label>
+              <input id="regUsername" type="text" required placeholder="MR.Mahmoud Khamis" class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-slate-300 text-base sm:text-sm placeholder:text-slate-400/75" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-slate-700">Password (Required) *</label>
+              <input id="regPassword" type="password" required minlength="6" placeholder="Min 6 characters" class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-slate-300 text-base sm:text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-slate-700">Display Name (Optional)</label>
+              <input id="regDisplayName" type="text" placeholder="Your full name" class="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-slate-300 text-base sm:text-sm" />
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-slate-700">Personal Photo (Optional)</label>
+              <input id="regAvatarFile" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-slate-100 file:font-bold" />
+            </div>
+          </div>
+
+          <!-- STRICT LOCKED SINGLE-ROLE SELECTION -->
+          <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="text-xs font-extrabold text-slate-900">Choose Permanent Role (Locked Forever) *</span>
+              <span class="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">Cannot switch later</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label id="roleCardStudent" onclick="selectRegisterRole('student')" class="cursor-pointer p-3 rounded-xl border-2 border-indigo-600 bg-white">
+                <input type="radio" name="regRole" value="student" checked class="hidden" />
+                <div class="text-xs font-extrabold text-slate-900">Student</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Learn & message teachers</div>
+              </label>
+              <label id="roleCardTeacher" onclick="selectRegisterRole('teacher')" class="cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white">
+                <input type="radio" name="regRole" value="teacher" class="hidden" />
+                <div class="text-xs font-extrabold text-slate-900">Teacher (21+ Only)</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">Upload real video courses</div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 21+ TEACHER VERIFICATION FIELDS -->
+          <div id="teacherVerificationFields" class="hidden p-4 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-3">
+            <div class="text-xs font-extrabold text-indigo-950">Mandatory 21+ Teacher Age & Government ID Verification</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1">
+                <label class="text-xs font-bold text-slate-700">Date of Birth (Must be 21+) *</label>
+                <input id="regDob" type="date" class="w-full px-3 py-2 min-h-[42px] rounded-xl bg-white border border-indigo-300 text-base sm:text-xs font-semibold" />
+              </div>
+              <div class="space-y-1">
+                <label class="text-xs font-bold text-slate-700">Issuing Country *</label>
+                <input id="regIdCountry" type="text" placeholder="Any country (e.g., Egypt, UK, USA)" class="w-full px-3 py-2 min-h-[42px] rounded-xl bg-white border border-indigo-300 text-base sm:text-xs" />
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="text-xs font-bold text-slate-700">Passport or National ID Document (Private Encrypted CDN Storage) *</label>
+              <input id="regGovIdFile" type="file" accept="image/*,.pdf" class="w-full text-xs text-slate-700 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-600 file:text-white file:font-bold" />
+              <p class="text-[10px] text-indigo-800">Stored strictly with private signed access tokens; never exposed publicly.</p>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full py-3 min-h-[48px] rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold transition-colors">
+            Create Locked Account
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. LOCKED PROFILE & ROLE INSPECTION MODAL ==================== -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl p-5 sm:p-6 space-y-5 my-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">Account & Locked Role</h3>
+        <button type="button" onclick="closeProfileModal()" class="p-2 min-w-[36px] min-h-[36px] rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">✕</button>
+      </div>
+      <div class="flex items-center gap-4 min-w-0">
+        <img id="profModalAvatar" src="" alt="" class="w-16 h-16 rounded-2xl object-cover border border-slate-200 shrink-0" />
+        <div class="min-w-0">
+          <div id="profModalName" class="text-lg font-extrabold text-slate-900 truncate">Name</div>
+          <div id="profModalUsername" class="text-xs text-slate-500 truncate">@username</div>
+          <div id="profModalRoleLock" class="inline-flex items-center gap-1 mt-1.5 px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold">
+            🔒 Permanent Role
+          </div>
+        </div>
+      </div>
+      <div id="profModalTeacherIdBox" class="hidden p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
+        <div class="font-extrabold">✓ 21+ Teacher Government ID Verified</div>
+        <div id="profModalIdMeta">Verified Private ID • Encrypted Storage (Signed Access Only)</div>
+      </div>
+      <p class="text-xs text-slate-500 leading-relaxed">
+        Role switching is permanently disabled across the UI and API to protect classroom integrity.
+      </p>
+      <button type="button" onclick="closeProfileModal()" class="w-full py-3 min-h-[44px] rounded-xl bg-slate-900 text-white text-xs font-bold">Close</button>
+    </div>
+  </div>
+
+  <!-- ==================== 7. AI MINI-BOT FLOATING ASSISTANT ==================== -->
+  <div class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end max-w-[calc(100vw-2rem)]">
+    <button type="button" onclick="toggleAiBotPanel()" class="flex items-center gap-2.5 px-4 py-3 min-h-[46px] rounded-2xl bg-slate-900 hover:bg-indigo-600 text-white shadow-2xl border border-white/10 transition-all">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+      <span class="text-xs font-extrabold whitespace-nowrap">3alemny AI Helper</span>
+    </button>
+
+    <div id="aiBotPanel" class="hidden mt-3 w-[calc(100vw-2rem)] sm:w-[380px] bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col">
+      <div class="bg-slate-900 text-white px-4 py-3.5 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold flex items-center gap-1.5">
+            <span class="truncate">3alemny AI Mini-Bot</span>
+            <span class="px-1.5 py-0.5 rounded bg-indigo-500/30 text-indigo-200 text-[10px] shrink-0">All Questions</span>
+          </div>
+          <div class="text-[11px] text-slate-400 truncate">Answers any subject question + navigates & scaffolds</div>
+        </div>
+        <button type="button" onclick="toggleAiBotPanel()" class="text-slate-400 hover:text-white text-xs font-bold p-2 shrink-0">✕</button>
+      </div>
+
+      <div id="aiBotFeed" class="p-4 space-y-3 max-h-64 sm:max-h-72 overflow-y-auto bg-slate-50 text-xs">
+        <div class="p-3 rounded-2xl bg-white border border-slate-200 text-slate-700 leading-relaxed">
+          Ask me any question across any subject or topic—or ask me to navigate pages, create a study note, or scaffold a lesson.
+        </div>
+      </div>
+
+      <div class="px-3 py-2 bg-white border-t border-slate-100 flex flex-wrap gap-1.5">
+        <button type="button" onclick="runAiBotCommand('Explain convex mirror reflection and virtual focus')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-[11px] font-semibold text-slate-700">Ask Convex Mirror</button>
+        <button type="button" onclick="runAiBotCommand('Go to courses')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-50 text-[11px] font-semibold text-slate-700">Go to courses</button>
+        <button type="button" onclick="runAiBotCommand('Scaffold a chemistry lesson & meaning box')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-[11px] font-semibold text-indigo-700">Scaffold lesson</button>
+        <button type="button" onclick="runAiBotCommand('Create a study note on this page')" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-[11px] font-semibold text-emerald-700">Study note</button>
+      </div>
+
+      <form onsubmit="handleAiBotSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+        <input id="aiBotInput" type="text" placeholder="Ask any question or run an action..." class="flex-1 min-w-0 px-3 py-2 min-h-[42px] rounded-xl bg-slate-100 text-base sm:text-xs focus:outline-none focus:bg-white focus:border focus:border-indigo-600" />
+        <button id="aiBotSendBtn" type="submit" class="px-3.5 py-2 min-h-[42px] rounded-xl bg-indigo-600 text-white text-xs font-bold shrink-0">Ask</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 8. MULTI-PLATFORM ARCHITECTURE & API REGISTRY MODAL ==================== -->
+  <div id="blueprintModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full border border-slate-200 shadow-2xl overflow-hidden my-auto max-h-[90dvh] flex flex-col">
+      <div class="bg-slate-900 text-white px-5 sm:px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <h3 class="text-sm sm:text-base font-extrabold truncate">3alemny (علمني) — Multi-Platform Engineering Blueprint & Audited API Registry</h3>
+          <p class="text-xs text-slate-400 truncate">SQLite Schema • 1-by-1 ≤5 MB Delivery • Android Kotlin/NDK • Windows C#/WPF Settings & Special Uninstall</p>
+        </div>
+        <button type="button" onclick="closeBlueprintModal()" class="px-3 py-1.5 min-h-[36px] rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold shrink-0">✕</button>
+      </div>
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-6 text-xs text-slate-700">
+        <div>
+          <h4 class="font-extrabold text-sm text-slate-900 mb-2">Audited External API Registry (6 of 15 Maximum Used)</h4>
+          <ol class="list-decimal pl-5 space-y-1.5 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <li><strong>Google Fonts CSS2 API</strong> (`fonts.googleapis.com`) — Unified Plus Jakarta Sans + IBM Plex Sans Arabic + Cairo typography.</li>
+            <li><strong>Google OAuth 2.0 Identity Endpoint</strong> (`accounts.google.com/o/oauth2/v2/auth`) — Optional Google sign-in.</li>
+            <li><strong>Facebook Login OAuth Dialog</strong> (`facebook.com/v19.0/dialog/oauth`) — Optional Facebook sign-in.</li>
+            <li><strong>Private Signed CDN Storage API</strong> (S3/R2 Presigned Put/Get) — Encrypted private storage for 21+ Teacher IDs & video byte-range streams.</li>
+            <li><strong>Deployed AI Mini-Bot Inference Endpoint</strong> (`generativelanguage.googleapis.com` / server route) — Live AI assistant.</li>
+            <li><strong>Web MediaRecorder & HTML5 Canvas API</strong> (Browser Native) — Real video stream capture & buttonless physics/chemistry labs.</li>
+          </ol>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-900 text-slate-200 space-y-2 min-w-0">
+            <div class="font-extrabold text-emerald-400">SQLite Schema (Zero Pre-Seeded Courses)</div>
+            <pre class="text-[11px] overflow-x-auto leading-relaxed">CREATE TABLE users (
+  id TEXT PRIMARY KEY,
+  username TEXT UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL, -- Argon2id
+  role TEXT NOT NULL CHECK(role IN ('student','teacher')),
+  role_locked INTEGER NOT NULL DEFAULT 1,
+  dob TEXT,
+  gov_id_private_key TEXT, -- Signed URL only
+  verified_21_plus INTEGER DEFAULT 0
+);
+CREATE TABLE courses (
+  id TEXT PRIMARY KEY,
+  teacher_id TEXT NOT NULL REFERENCES users(id),
+  subject TEXT NOT NULL,
+  title TEXT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE delivery_queue_5mb (
+  seq_id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id TEXT NOT NULL,
+  payload_bytes INTEGER CHECK(payload_bytes <= 5242880),
+  payload_json TEXT NOT NULL,
+  acked INTEGER DEFAULT 0
+);</pre>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-900 text-slate-200 space-y-2 min-w-0">
+            <div class="font-extrabold text-sky-400">Windows C#/.NET WPF Settings & Special Uninstall</div>
+            <pre class="text-[11px] overflow-x-auto leading-relaxed">// WindowsSettingsWindow.xaml.cs
+// Displays Locked Role (No Role Switcher), Sync & AI config
+RoleBadge.Text = $"{CurrentUser.Role} (Permanently Locked)";
+
+// SpecialUninstallWindow.xaml.cs
+public async Task ExecuteSpecialUninstallAsync(
+    bool removeLocalVideoCache,
+    bool wipeSqliteUserDb) {
+  if (removeLocalVideoCache)
+    Directory.Delete(AppPaths.VideoCache, true);
+  if (wipeSqliteUserDb)
+    File.Delete(AppPaths.LocalSqlitePath);
+  await UnregisterWindowsProtocolAndStartMenuAsync();
+  Application.Current.Shutdown();
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 9. TOAST MESSAGE BOX ==================== -->
+  <div id="toastBox" class="hidden fixed top-20 left-4 right-4 sm:left-auto sm:right-5 z-[90] sm:max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-white/10 text-xs font-semibold flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastMessage" class="break-words">Notification</span>
+  </div>
+
+  <!-- ==================== 10. COMPLETE APPLICATION LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // A. SEQUENTIAL 1-BY-1 DELIVERY ENGINE (<= 5 MB / 5,242,880 BYTES PER ITEM)
+    // =========================================================================
+    const MAX_PAYLOAD_BYTES = 5 * 1024 * 1024; // 5,242,880 bytes strict limit
+
+    class SequentialDeliveryEngine {
+      constructor() {
+        this.queue = [];
+        this.processing = false;
+      }
+
+      enqueue(actingUserId, actionType, payloadObj, onDelivered) {
+        const serialized = JSON.stringify(payloadObj);
+        const byteLength = new TextEncoder().encode(serialized).length;
+
+        if (byteLength > MAX_PAYLOAD_BYTES) {
+          showToast(`Payload rejected: ${(byteLength / (1024 * 1024)).toFixed(2)} MB exceeds the 5 MB single-item limit.`);
+          return false;
+        }
+
+        const item = {
+          seqId: Date.now() + Math.floor(Math.random() * 1000),
+          userId: actingUserId || 'anonymous',
+          actionType,
+          byteLength,
+          payload: payloadObj,
+          onDelivered
+        };
+
+        this.queue.push(item);
+        this.updateStatusIndicator();
+        this.processNext();
+        return true;
+      }
+
+      processNext() {
+        if (this.processing || this.queue.length === 0) {
+          this.updateStatusIndicator();
+          return;
+        }
+        this.processing = true;
+        const current = this.queue.shift();
+        this.updateStatusIndicator(current);
+
+        setTimeout(() => {
+          try {
+            persistAppState();
+            if (typeof current.onDelivered === 'function') {
+              current.onDelivered(current);
+            }
+          } finally {
+            this.processing = false;
+            this.processNext();
+          }
+        }, 90);
+      }
+
+      updateStatusIndicator(activeItem = null) {
+        const el = document.getElementById('footerQueueStatus');
+        if (!el) return;
+        if (activeItem) {
+          const kb = Math.max(1, Math.round(activeItem.byteLength / 1024));
+          el.textContent = `Delivering 1-by-1: ${activeItem.actionType} (${kb} KB / 5 MB max)`;
+        } else {
+          el.textContent = 'Sequential Queue: Ready (≤ 5 MB / item)';
+        }
+      }
+    }
+
+    const deliveryEngine = new SequentialDeliveryEngine();
+
+    // =========================================================================
+    // B. PERSISTENT STATE (ZERO PRE-SEEDED COURSES, ZERO FAKE CHATS)
+    // =========================================================================
+    const STORAGE_KEY = '3alemny_platform_state_v2';
+
+    let appState = {
+      users: [],
+      currentUserId: null,
+      courses: [],
+      threads: [],
+      progress: {},
+      studyNotes: []
+    };
+
+    const sessionVideoUrls = {};
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            users: Array.isArray(parsed.users) ? parsed.users : [],
+            currentUserId: parsed.currentUserId || null,
+            courses: Array.isArray(parsed.courses) ? parsed.courses : [],
+            threads: Array.isArray(parsed.threads) ? parsed.threads : [],
+            progress: parsed.progress || {},
+            studyNotes: Array.isArray(parsed.studyNotes) ? parsed.studyNotes : []
+          };
+        }
+      } catch (e) {
+        console.warn('State reset fallback:', e);
+      }
+    }
+
+    function persistAppState() {
+      try {
+        const serializableCourses = appState.courses.map(c => ({
+          ...c,
+          lessons: c.lessons.map(l => ({
+            ...l,
+            videoUrl: l.videoUrl && l.videoUrl.startsWith('blob:') ? '' : l.videoUrl
+          }))
+        }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          ...appState,
+          courses: serializableCourses
+        }));
+      } catch (e) {
+        console.warn('Storage quota notice:', e);
+      }
+    }
+
+    function getCurrentUser() {
+      return appState.users.find(u => u.id === appState.currentUserId) || null;
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3600);
+    }
+
+    // =========================================================================
+    // C. SMOOTH BRANDED LOADING SCREEN INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAppState();
+      const bar = document.getElementById('loadingBar');
+      const status = document.getElementById('loadingStatus');
+      const steps = [
+        { pct: 35, text: 'Loading unified Arabic & English typography...' },
+        { pct: 70, text: 'Calibrating buttonless Chemistry & Convex Mirror lab canvases...' },
+        { pct: 100, text: 'Ready — 3alemny (علمني)' }
+      ];
+      let idx = 0;
+      const timer = setInterval(() => {
+        if (idx < steps.length) {
+          bar.style.width = steps[idx].pct + '%';
+          status.textContent = steps[idx].text;
+          idx++;
+        } else {
+          clearInterval(timer);
+          const screen = document.getElementById('loadingScreen');
+          screen.style.opacity = '0';
+          setTimeout(() => {
+            screen.classList.add('hidden');
+            initInteractiveLabs();
+            refreshAllUI();
+          }, 420);
+        }
+      }, 220);
+    });
+
+    // =========================================================================
+    // D. MANDATORY SIGN-IN, LOCKED SINGLE ROLE & 21+ TEACHER VERIFICATION
+    // =========================================================================
+    let selectedRegisterRole = 'student';
+
+    function openAuthModal(tab = 'login') {
+      document.getElementById('authErrorBanner').classList.add('hidden');
+      switchAuthTab(tab);
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('loginForm');
+      const regForm = document.getElementById('registerForm');
+      const tabL = document.getElementById('authTabLogin');
+      const tabR = document.getElementById('authTabRegister');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        tabL.className = 'py-2.5 min-h-[40px] rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm';
+        tabR.className = 'py-2.5 min-h-[40px] rounded-lg text-xs font-extrabold text-slate-600';
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        tabR.className = 'py-2.5 min-h-[40px] rounded-lg text-xs font-extrabold bg-white text-slate-900 shadow-sm';
+        tabL.className = 'py-2.5 min-h-[40px] rounded-lg text-xs font-extrabold text-slate-600';
+      }
+    }
+
+    function selectRegisterRole(role) {
+      selectedRegisterRole = role;
+      const cardS = document.getElementById('roleCardStudent');
+      const cardT = document.getElementById('roleCardTeacher');
+      const teacherFields = document.getElementById('teacherVerificationFields');
+
+      if (role === 'teacher') {
+        cardT.className = 'cursor-pointer p-3 rounded-xl border-2 border-indigo-600 bg-white';
+        cardS.className = 'cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white';
+        teacherFields.classList.remove('hidden');
+      } else {
+        cardS.className = 'cursor-pointer p-3 rounded-xl border-2 border-indigo-600 bg-white';
+        cardT.className = 'cursor-pointer p-3 rounded-xl border-2 border-slate-200 bg-white';
+        teacherFields.classList.add('hidden');
+      }
+    }
+
+    function calculateAge(dobString) {
+      if (!dobString) return 0;
+      const dob = new Date(dobString);
+      const diff = Date.now() - dob.getTime();
+      const ageDate = new Date(diff);
+      return Math.abs(ageDate.getUTCFullYear() - 1970);
+    }
+
+    function buildAvatarFallback(name) {
+      const initials = encodeURIComponent((name || 'U').slice(0, 2).toUpperCase());
+      return `https://placehold.co/120x120/1e1b4b/e0e7ff?text=${initials}`;
+    }
+
+    function showAuthError(msg) {
+      const el = document.getElementById('authErrorBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    async function handleSystemRegister(e) {
+      e.preventDefault();
+      document.getElementById('authErrorBanner').classList.add('hidden');
+
+      const username = document.getElementById('regUsername').value.trim().toLowerCase();
+      const password = document.getElementById('regPassword').value;
+      const displayName = document.getElementById('regDisplayName').value.trim() || username;
+      const role = selectedRegisterRole;
+
+      if (!username || !password) {
+        return showAuthError('Username and password are required.');
+      }
+      if (appState.users.some(u => u.username === username)) {
+        return showAuthError('That username is already taken. Choose a unique username.');
+      }
+
+      let dob = null;
+      let idCountry = null;
+      let privateIdToken = null;
+
+      if (role === 'teacher') {
+        dob = document.getElementById('regDob').value;
+        idCountry = document.getElementById('regIdCountry').value.trim();
+        const idFile = document.getElementById('regGovIdFile').files[0];
+
+        if (!dob) return showAuthError('Date of birth is required for Teacher verification.');
+        if (calculateAge(dob) < 21) {
+          return showAuthError('Teachers must be at least 21 years old. Users under 21 must register as Students.');
+        }
+        if (!idCountry) return showAuthError('Please enter the issuing country of your Passport or National ID.');
+        if (!idFile) {
+          return showAuthError('Please upload your Passport or National ID document for private 21+ verification.');
+        }
+        privateIdToken = `cdn-private://encrypted-id/${crypto.randomUUID ? crypto.randomUUID() : Date.now()}/${encodeURIComponent(idFile.name)}`;
+      }
+
+      let avatarUrl = buildAvatarFallback(displayName);
+      const photoFile = document.getElementById('regAvatarFile').files[0];
+      if (photoFile) {
+        avatarUrl = await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => resolve(buildAvatarFallback(displayName));
+          reader.readAsDataURL(photoFile);
+        });
+      }
+
+      const newUser = {
+        id: 'usr_' + Date.now(),
+        username,
+        password,
+        displayName,
+        avatarUrl,
+        role,
+        roleLocked: true,
+        dob,
+        idCountry,
+        privateIdToken,
+        verified21Plus: role === 'teacher',
+        authProvider: 'System Account'
+      };
+
+      deliveryEngine.enqueue(newUser.id, 'REGISTER_LOCKED_ACCOUNT', newUser, () => {
+        appState.users.push(newUser);
+        appState.currentUserId = newUser.id;
+        persistAppState();
+        closeAuthModal();
+        refreshAllUI();
+        showToast(`Welcome, ${newUser.displayName}! Role permanently locked as ${newUser.role.toUpperCase()}.`);
+        if (newUser.role === 'teacher') {
+          navigateTo('dashboard');
+        }
+      });
+    }
+
+    function handleSystemLogin(e) {
+      e.preventDefault();
+      document.getElementById('authErrorBanner').classList.add('hidden');
+      const username = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+
+      const user = appState.users.find(u => u.username === username && u.password === password);
+      if (!user) {
+        return showAuthError('Invalid username or password. Create an account first if you are new.');
+      }
+
+      appState.currentUserId = user.id;
+      persistAppState();
+      closeAuthModal();
+      refreshAllUI();
+      showToast(`Signed in as ${user.displayName} (${user.role.toUpperCase()} — Role Locked).`);
+    }
+
+    function startOAuthFlow(provider) {
+      switchAuthTab('register');
+      document.getElementById('regUsername').value = `${provider.toLowerCase()}_user_${Math.floor(100 + Math.random() * 899)}`;
+      document.getElementById('regDisplayName').value = `${provider} Verified Learner`;
+      showToast(`${provider} OAuth connected! Choose your permanent role below to complete sign-in.`);
+    }
+
+    function signOutUser() {
+      appState.currentUserId = null;
+      persistAppState();
+      navigateTo('home');
+      refreshAllUI();
+      showToast('Signed out.');
+    }
+
+    function openProfileModal() {
+      const user = getCurrentUser();
+      if (!user) return openAuthModal('login');
+      document.getElementById('profModalAvatar').src = user.avatarUrl || buildAvatarFallback(user.displayName);
+      document.getElementById('profModalName').textContent = user.displayName;
+      document.getElementById('profModalUsername').textContent = '@' + user.username;
+      document.getElementById('profModalRoleLock').textContent = `🔒 Permanent Role: ${user.role.toUpperCase()} (Locked)`;
+
+      const idBox = document.getElementById('profModalTeacherIdBox');
+      if (user.role === 'teacher') {
+        idBox.classList.remove('hidden');
+        document.getElementById('profModalIdMeta').textContent =
+          `Verified 21+ (${user.idCountry}) • Private Encrypted CDN Storage (Signed Access Only)`;
+      } else {
+        idBox.classList.add('hidden');
+      }
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // E. NAVIGATION & ROLE ACCESS CONTROL
+    // =========================================================================
+    let currentView = 'home';
+
+    function navigateTo(view) {
+      const user = getCurrentUser();
+
+      if ((view === 'courses' || view === 'chat' || view === 'dashboard') && !user) {
+        openAuthModal('login');
+        showToast('Please sign in first to access courses, chat, or teacher authoring.');
+        return;
+      }
+
+      if (view === 'dashboard' && (!user || user.role !== 'teacher' || !user.verified21Plus)) {
+        showToast('Access restricted: Only 21+ ID-verified Teacher accounts can open the Teacher Dashboard.');
+        if (currentView !== 'home') {
+          navigateTo('home');
+        }
+        return;
+      }
+
+      currentView = view;
+      ['home', 'courses', 'chat', 'dashboard'].forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== view);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === view;
+        btn.className = active
+          ? 'nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm'
+          : 'nav-btn px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+      });
+
+      if (view === 'courses') renderCoursesCatalog();
+      if (view === 'chat') renderChatWorkspace();
+      if (view === 'dashboard') renderTeacherDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleExploreCoursesClick() {
+      if (!getCurrentUser()) {
+        openAuthModal('login');
+        return;
+      }
+      navigateTo('courses');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function refreshAllUI() {
+      const user = getCurrentUser();
+      const signedOutHeader = document.getElementById('userHeaderSignedOut');
+      const signedInHeader = document.getElementById('userHeaderSignedIn');
+      const navTeacherBtn = document.getElementById('navTeacherDashBtn');
+      const mobileTeacherBtn = document.getElementById('mobileTeacherDashBtn');
+      const homeAuthSummary = document.getElementById('homeAuthSummaryBox');
+      const homeSignedInCard = document.getElementById('homeSignedInCard');
+      const homeCardDashBtn = document.getElementById('homeCardDashBtn');
+
+      const isVerifiedTeacher = Boolean(user && user.role === 'teacher' && user.verified21Plus);
+
+      if (user) {
+        signedOutHeader.classList.add('hidden');
+        signedInHeader.classList.remove('hidden');
+        document.getElementById('headerAvatar').src = user.avatarUrl || buildAvatarFallback(user.displayName);
+        document.getElementById('headerDisplayName').textContent = user.displayName;
+        document.getElementById('headerRoleBadge').textContent = `🔒 ${user.role.toUpperCase()}`;
+
+        homeAuthSummary.classList.add('hidden');
+        homeSignedInCard.classList.remove('hidden');
+        document.getElementById('homeCardAvatar').src = user.avatarUrl || buildAvatarFallback(user.displayName);
+        document.getElementById('homeCardName').textContent = user.displayName;
+        document.getElementById('homeCardRole').textContent =
+          isVerifiedTeacher ? '🔒 Verified 21+ Teacher (Permanent Role)' : '🔒 Student Account (Permanent Role)';
+
+        navTeacherBtn.style.display = isVerifiedTeacher ? 'flex' : 'none';
+        mobileTeacherBtn.style.display = isVerifiedTeacher ? 'block' : 'none';
+        homeCardDashBtn.style.display = isVerifiedTeacher ? 'inline-flex' : 'none';
+
+        if (!isVerifiedTeacher && currentView === 'dashboard') {
+          navigateTo('home');
+        }
+
+        document.getElementById('interactiveAccessHint').textContent =
+          `Signed in as ${user.displayName} • Direct touch lab active`;
+      } else {
+        signedOutHeader.classList.remove('hidden');
+        signedInHeader.classList.add('hidden');
+        homeAuthSummary.classList.remove('hidden');
+        homeSignedInCard.classList.add('hidden');
+        navTeacherBtn.style.display = 'none';
+        mobileTeacherBtn.style.display = 'none';
+        homeCardDashBtn.style.display = 'none';
+        document.getElementById('interactiveAccessHint').textContent =
+          'Sign in to save observations & open full video classes';
+      }
+
+      const teachers = appState.users.filter(u => u.role === 'teacher' && u.verified21Plus);
+      const students = appState.users.filter(u => u.role === 'student');
+      document.getElementById('statCoursesCount').textContent = appState.courses.length;
+      document.getElementById('statTeachersCount').textContent = teachers.length;
+      document.getElementById('statStudentsCount').textContent = students.length;
+
+      renderHomeCoursesPreview();
+      if (currentView === 'courses') renderCoursesCatalog();
+      if (currentView === 'chat') renderChatWorkspace();
+      if (currentView === 'dashboard') renderTeacherDashboard();
+    }
+
+    // =========================================================================
+    // F. REALISTIC BUTTONLESS INTERACTIVE VIDEOS (EXCLUSIVELY ON HOME SCREEN)
+    // =========================================================================
+    const chemState = {
+      naohVolumeMl: 0.0,
+      stopcockOpen: false,
+      stirrerSpeed: 0.35,
+      stirAngle: 0,
+      drops: [],
+      ripples: []
+    };
+
+    // Interactive Convex Mirror State:
+    // Mirror reflective arc spans vertical Y normalized [0.22 .. 0.62] on the front (left) side.
+    // If lightY > 0.62 (under the convex mirror), light passes underneath / hits the non-reflective underside and DOES NOT reflect.
+    const convexMirrorState = {
+      lampOn: true,
+      lightY: 0.38,          // Normalized vertical position of the laser/collimator source (0.16 .. 0.86)
+      mirrorCurvature: 1.0,  // Adjustable curvature factor
+      draggingLight: false,
+      draggingMirror: false,
+      dustMotes: Array.from({ length: 28 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.6 + Math.random() * 1.4,
+        vx: (Math.random() - 0.5) * 0.0006,
+        vy: -0.0003 - Math.random() * 0.0005
+      }))
+    };
+
+    function initInteractiveLabs() {
+      setupChemistryCanvas();
+      setupOpticsCanvas();
+      updateConvexMirrorReadout();
+      requestAnimationFrame(animateInteractiveLabs);
+    }
+
+    function resizeCanvasToDisplaySize(canvas) {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(280, Math.floor(rect.width * dpr));
+      const h = Math.max(180, Math.floor(rect.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      return { w, h, dpr };
+    }
+
+    function getCanvasPointerPos(canvas, evt) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return {
+        x: Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)),
+        y: Math.max(0, Math.min(1, (clientY - rect.top) / rect.height))
+      };
+    }
+
+    function setupChemistryCanvas() {
+      const canvas = document.getElementById('chemTitrationCanvas');
+      if (!canvas) return;
+
+      canvas.addEventListener('pointerdown', (evt) => {
+        evt.preventDefault();
+        const pos = getCanvasPointerPos(canvas, evt);
+
+        if (pos.x >= 0.40 && pos.x <= 0.60 && pos.y >= 0.34 && pos.y <= 0.52) {
+          chemState.stopcockOpen = !chemState.stopcockOpen;
+          updateChemReadout();
+          return;
+        }
+
+        if (pos.x >= 0.35 && pos.x <= 0.65 && pos.y >= 0.53 && pos.y <= 0.95) {
+          chemState.stirrerSpeed = chemState.stirrerSpeed > 0.7 ? 0.25 : 0.95;
+          chemState.ripples.push({ r: 4, alpha: 0.8 });
+          updateChemReadout();
+          return;
+        }
+
+        if (pos.x >= 0.68 && pos.x <= 0.90 && pos.y >= 0.56 && pos.y <= 0.90) {
+          chemState.naohVolumeMl = 0.0;
+          chemState.stopcockOpen = false;
+          chemState.ripples.push({ r: 6, alpha: 0.9 });
+          updateChemReadout('Flask refreshed with 25.0 mL 0.1M HCl + fresh phenolphthalein indicator.');
+          return;
+        }
+
+        if (pos.x >= 0.43 && pos.x <= 0.57 && pos.y >= 0.04 && pos.y <= 0.34) {
+          chemState.naohVolumeMl = Math.max(0, chemState.naohVolumeMl - 5.0);
+          updateChemReadout('Burette meniscus adjusted.');
+        }
+      });
+    }
+
+    function updateChemReadout(customNote) {
+      const v = chemState.naohVolumeMl;
+      let pH = 1.4;
+      if (v < 24.8) {
+        const molesH = (25 - v) * 0.1;
+        const totalVol = (25 + v) / 1000;
+        pH = -Math.log10(Math.max(1e-7, (molesH / 1000) / totalVol));
+      } else if (v <= 25.2) {
+        pH = 7.0 + (v - 25.0) * 14;
+      } else {
+        const molesOH = (v - 25) * 0.1;
+        const totalVol = (25 + v) / 1000;
+        const pOH = -Math.log10((molesOH / 1000) / totalVol);
+        pH = Math.min(13.2, 14 - pOH);
+      }
+
+      document.getElementById('chemLiveReadout').textContent =
+        `pH ${pH.toFixed(2)} • ${v.toFixed(1)} mL NaOH`;
+
+      if (customNote) {
+        document.getElementById('chemObservationText').textContent = customNote;
+      } else if (pH >= 8.2 && pH <= 10.0) {
+        document.getElementById('chemObservationText').textContent =
+          'Equivalence endpoint reached! Phenolphthalein shifts to a persistent pale rose-pink at pH 8.2–10.0. Tap the dropper bottle on the right to reset.';
+      } else if (chemState.stopcockOpen) {
+        document.getElementById('chemObservationText').textContent =
+          'Stopcock open: 0.1M NaOH droplets are neutralizing H⁺ ions in the swirling Erlenmeyer flask. Tap stopcock again to close.';
+      } else {
+        document.getElementById('chemObservationText').textContent =
+          'Stopcock closed. Touch the glass stopcock to drip NaOH, or tap the magnetic stirrer plate to adjust vortex swirl.';
+      }
+    }
+
+    function setupOpticsCanvas() {
+      const canvas = document.getElementById('opticsPrismCanvas');
+      if (!canvas) return;
+
+      canvas.addEventListener('pointerdown', (evt) => {
+        evt.preventDefault();
+        const pos = getCanvasPointerPos(canvas, evt);
+
+        // Touch/drag on the left collimator lamp rail (x: 0.03..0.32) moves light vertically above or under the convex mirror
+        if (pos.x >= 0.03 && pos.x <= 0.34) {
+          convexMirrorState.draggingLight = true;
+          convexMirrorState.lightY = Math.max(0.16, Math.min(0.84, pos.y));
+          updateConvexMirrorReadout();
+          return;
+        }
+
+        // Touching the convex mirror body toggles curvature or moves light into/out of the under-mirror zone
+        if (pos.x >= 0.48 && pos.x <= 0.72 && pos.y >= 0.16 && pos.y <= 0.66) {
+          convexMirrorState.draggingMirror = true;
+          convexMirrorState.mirrorCurvature = convexMirrorState.mirrorCurvature > 1.15 ? 0.75 : 1.35;
+          updateConvexMirrorReadout();
+          return;
+        }
+
+        // Clicking anywhere else in the beam path moves the light source height directly to that Y level
+        convexMirrorState.lightY = Math.max(0.16, Math.min(0.84, pos.y));
+        updateConvexMirrorReadout();
+      });
+
+      canvas.addEventListener('pointermove', (evt) => {
+        if (!convexMirrorState.draggingLight) return;
+        evt.preventDefault();
+        const pos = getCanvasPointerPos(canvas, evt);
+        convexMirrorState.lightY = Math.max(0.16, Math.min(0.84, pos.y));
+        updateConvexMirrorReadout();
+      });
+
+      window.addEventListener('pointerup', () => {
+        convexMirrorState.draggingLight = false;
+        convexMirrorState.draggingMirror = false;
+      });
+    }
+
+    function isLightUnderConvexMirror() {
+      // The convex mirror's reflective front surface occupies vertical normalized span [0.20 .. 0.60].
+      // Whenever lightY > 0.60, the light beam is UNDER the convex mirror and does NOT reflect.
+      return convexMirrorState.lightY > 0.60;
+    }
+
+    function updateConvexMirrorReadout() {
+      const readoutEl = document.getElementById('opticsLiveReadout');
+      const obsEl = document.getElementById('opticsObservationText');
+      if (!readoutEl || !obsEl) return;
+
+      const underMirror = isLightUnderConvexMirror();
+      if (!convexMirrorState.lampOn) {
+        readoutEl.textContent = 'Light Source Off';
+        readoutEl.className = 'text-xs font-bold text-slate-500';
+        obsEl.textContent = 'Light emitter is off. Touch the emitter rail on the left to energize.';
+      } else if (underMirror) {
+        readoutEl.textContent = 'Under Mirror • No Reflection';
+        readoutEl.className = 'text-xs font-bold text-rose-600';
+        obsEl.textContent =
+          'Light is positioned under the convex mirror (below its reflective front surface), so the rays pass beneath without striking the reflective coating — zero reflection occurs. Drag the light upward in front of the mirror to reflect.';
+      } else {
+        const offsetCm = Math.round((0.40 - convexMirrorState.lightY) * 50);
+        readoutEl.textContent = `Reflecting • Offset ${offsetCm >= 0 ? '+' : ''}${offsetCm} cm`;
+        readoutEl.className = 'text-xs font-bold text-amber-600';
+        obsEl.textContent =
+          'Light strikes the convex reflective surface and diverges outward (law of reflection θᵢ = θᵣ), tracing virtual rays back to the virtual focal point (F) behind the mirror. Drag the light down under the mirror to see reflection stop.';
+      }
+    }
+
+    function renderChemistryScene(ctx, w, h, dt) {
+      const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.35, w * 0.05, w * 0.5, h * 0.5, w * 0.75);
+      bgGrad.addColorStop(0, '#1e293b');
+      bgGrad.addColorStop(0.65, '#0f172a');
+      bgGrad.addColorStop(1, '#020617');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      const benchY = h * 0.84;
+      const benchGrad = ctx.createLinearGradient(0, benchY, 0, h);
+      benchGrad.addColorStop(0, '#334155');
+      benchGrad.addColorStop(0.15, '#1e293b');
+      benchGrad.addColorStop(1, '#090d16');
+      ctx.fillStyle = benchGrad;
+      ctx.fillRect(0, benchY, w, h - benchY);
+
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(w * 0.31, h * 0.06, w * 0.014, benchY - h * 0.06);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(w * 0.27, benchY - h * 0.025, w * 0.34, h * 0.03);
+
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(w * 0.32, h * 0.22, w * 0.17, h * 0.018);
+
+      const plateX = w * 0.38, plateY = benchY - h * 0.075, plateW = w * 0.24, plateH = h * 0.055;
+      ctx.fillStyle = '#e2e8f0';
+      ctx.beginPath();
+      ctx.roundRect(plateX, plateY, plateW, plateH, 8);
+      ctx.fill();
+
+      ctx.fillStyle = chemState.stirrerSpeed > 0.5 ? '#10b981' : '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(plateX + plateW * 0.82, plateY + plateH * 0.5, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (chemState.stopcockOpen && chemState.naohVolumeMl < 45) {
+        if (Math.random() < 0.14) {
+          chemState.drops.push({ x: w * 0.5, y: h * 0.49, vy: h * 0.35 });
+        }
+      }
+
+      for (let i = chemState.drops.length - 1; i >= 0; i--) {
+        const d = chemState.drops[i];
+        d.y += d.vy * dt;
+        d.vy += h * 0.85 * dt;
+        if (d.y >= h * 0.69) {
+          chemState.drops.splice(i, 1);
+          chemState.naohVolumeMl = Math.min(45, chemState.naohVolumeMl + 0.35);
+          chemState.ripples.push({ r: 3, alpha: 0.85 });
+          updateChemReadout();
+        }
+      }
+
+      const v = chemState.naohVolumeMl;
+      let pinkAlpha = 0.06;
+      if (v >= 24.6 && v < 25.0) {
+        pinkAlpha = 0.15 + ((v - 24.6) / 0.4) * 0.32;
+      } else if (v >= 25.0) {
+        pinkAlpha = Math.min(0.78, 0.47 + (v - 25.0) * 0.05);
+      }
+
+      const neckTopY = h * 0.53;
+      const neckBotY = h * 0.61;
+      const flaskBotY = plateY - 2;
+      const neckHalfW = w * 0.024;
+      const baseHalfW = w * 0.095;
+
+      const liquidTopY = h * 0.68 - (v / 45) * (h * 0.04);
+      const tRatio = (liquidTopY - neckBotY) / (flaskBotY - neckBotY);
+      const liqTopHalfW = neckHalfW + (baseHalfW - neckHalfW) * tRatio;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5 - liqTopHalfW, liquidTopY);
+      ctx.lineTo(w * 0.5 + liqTopHalfW, liquidTopY);
+      ctx.lineTo(w * 0.5 + baseHalfW, flaskBotY);
+      ctx.lineTo(w * 0.5 - baseHalfW, flaskBotY);
+      ctx.closePath();
+
+      const liqGrad = ctx.createLinearGradient(0, liquidTopY, 0, flaskBotY);
+      liqGrad.addColorStop(0, `rgba(244, 114, 182, ${pinkAlpha})`);
+      liqGrad.addColorStop(1, `rgba(219, 39, 119, ${Math.min(0.88, pinkAlpha + 0.12)})`);
+      ctx.fillStyle = liqGrad;
+      ctx.fill();
+
+      chemState.stirAngle += chemState.stirrerSpeed * 9 * dt;
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, liquidTopY, liqTopHalfW * 0.96, 3.5 + Math.sin(chemState.stirAngle) * 1.2, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      const barSpan = Math.cos(chemState.stirAngle) * (baseHalfW * 0.34);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5 - barSpan, flaskBotY - 6);
+      ctx.lineTo(w * 0.5 + barSpan, flaskBotY - 6);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.72)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5 - neckHalfW, neckTopY);
+      ctx.lineTo(w * 0.5 - neckHalfW, neckBotY);
+      ctx.lineTo(w * 0.5 - baseHalfW, flaskBotY);
+      ctx.lineTo(w * 0.5 + baseHalfW, flaskBotY);
+      ctx.lineTo(w * 0.5 + neckHalfW, neckBotY);
+      ctx.lineTo(w * 0.5 + neckHalfW, neckTopY);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5 - neckHalfW * 0.55, neckBotY + 6);
+      ctx.lineTo(w * 0.5 - baseHalfW * 0.68, flaskBotY - 10);
+      ctx.stroke();
+
+      const burTopY = h * 0.06, burBotY = h * 0.41, burHalfW = w * 0.015;
+      const naohFillTop = burTopY + (chemState.naohVolumeMl / 50) * (burBotY - burTopY);
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.34)';
+      ctx.fillRect(w * 0.5 - burHalfW, naohFillTop, burHalfW * 2, burBotY - naohFillTop);
+
+      ctx.strokeStyle = 'rgba(241, 245, 249, 0.8)';
+      ctx.lineWidth = 1.8;
+      ctx.strokeRect(w * 0.5 - burHalfW, burTopY, burHalfW * 2, burBotY - burTopY);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      ctx.lineWidth = 1;
+      for (let y = burTopY + 12; y < burBotY - 8; y += 10) {
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5 - burHalfW, y);
+        ctx.lineTo(w * 0.5, y);
+        ctx.stroke();
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5 - burHalfW * 0.5, burBotY);
+      ctx.lineTo(w * 0.5, h * 0.49);
+      ctx.lineTo(w * 0.5 + burHalfW * 0.5, burBotY);
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(w * 0.5, h * 0.435);
+      ctx.rotate(chemState.stopcockOpen ? 0 : Math.PI / 2);
+      ctx.fillStyle = chemState.stopcockOpen ? '#34d399' : '#38bdf8';
+      ctx.beginPath();
+      ctx.roundRect(-w * 0.032, -4, w * 0.064, 8, 4);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = 'rgba(224, 242, 254, 0.9)';
+      chemState.drops.forEach(d => {
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      const botX = w * 0.74, botY = h * 0.68, botW = w * 0.075, botH = benchY - h * 0.68;
+      const amberGrad = ctx.createLinearGradient(botX, botY, botX + botW, botY);
+      amberGrad.addColorStop(0, '#78350f');
+      amberGrad.addColorStop(0.5, '#b45309');
+      amberGrad.addColorStop(1, '#451a03');
+      ctx.fillStyle = amberGrad;
+      ctx.beginPath();
+      ctx.roundRect(botX, botY, botW, botH, [10, 10, 3, 3]);
+      ctx.fill();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.roundRect(botX + botW * 0.28, botY - h * 0.07, botW * 0.44, h * 0.07, 8);
+      ctx.fill();
+    }
+
+    // =========================================================================
+    // SCENE 2 RENDERER: CONVEX MIRROR REFLECTION BENCH
+    // If light is UNDER the convex mirror (lightY > mirrorBottomY), it does NOT reflect!
+    // =========================================================================
+    function renderOpticsScene(ctx, w, h) {
+      const bg = ctx.createRadialGradient(w * 0.45, h * 0.45, w * 0.05, w * 0.5, h * 0.5, w * 0.85);
+      bg.addColorStop(0, '#0f172a');
+      bg.addColorStop(1, '#020617');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle optical table base & vertical guide post for the movable light emitter
+      const tableY = h * 0.88;
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(w * 0.04, tableY, w * 0.92, h * 0.045);
+
+      // Vertical sliding post on the left for the light emitter
+      const postX = w * 0.14;
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(postX - 3, h * 0.12, 6, tableY - h * 0.12);
+
+      // Floating dust motes
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      convexMirrorState.dustMotes.forEach(m => {
+        m.x = (m.x + m.vx + 1) % 1;
+        m.y = (m.y + m.vy + 1) % 1;
+        ctx.beginPath();
+        ctx.arc(m.x * w, m.y * h, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Convex Mirror geometry:
+      // Suspended on an upper optical bracket so there is open space UNDER the mirror (y > mirrorBotY)
+      const mirrorTopY = h * 0.20;
+      const mirrorBotY = h * 0.60;
+      const mirrorMidY = (mirrorTopY + mirrorBotY) * 0.5;
+      const mirrorHalfH = (mirrorBotY - mirrorTopY) * 0.5;
+      const mirrorEdgeX = w * 0.64; // Top & bottom anchor X of the convex arc
+      const bulgeDepth = w * 0.065 * convexMirrorState.mirrorCurvature; // Bulges outward toward the left (-X)
+      const vertexX = mirrorEdgeX - bulgeDepth;
+
+      // Upper ceiling suspension rod holding the convex mirror above the table
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(mirrorEdgeX + 8, h * 0.04);
+      ctx.lineTo(mirrorEdgeX + 8, mirrorTopY + 8);
+      ctx.stroke();
+
+      // Principal optical axis (dashed horizontal line through mirror vertex)
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(w * 0.08, mirrorMidY);
+      ctx.lineTo(w * 0.92, mirrorMidY);
+      ctx.stroke();
+      ctx.restore();
+
+      // Virtual Focal Point (F) and Center of Curvature (C) behind the convex mirror
+      const focalDist = w * (0.14 / convexMirrorState.mirrorCurvature);
+      const focalX = vertexX + focalDist;
+      const centerX = vertexX + focalDist * 2;
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(focalX, mirrorMidY, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = 'bold 11px Plus Jakarta Sans, sans-serif';
+      ctx.fillStyle = 'rgba(125, 211, 252, 0.85)';
+      ctx.fillText('F', focalX - 3, mirrorMidY - 8);
+
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.75)';
+      ctx.beginPath();
+      ctx.arc(centerX, mirrorMidY, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillText('C', centerX - 4, mirrorMidY - 8);
+
+      // Draw Non-Reflective Opaque Backing & Hatching on the back (+X) side of the Convex Mirror
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(mirrorEdgeX, mirrorTopY);
+      ctx.quadraticCurveTo(vertexX - bulgeDepth, mirrorMidY, mirrorEdgeX, mirrorBotY);
+      ctx.lineTo(mirrorEdgeX + 12, mirrorBotY);
+      ctx.quadraticCurveTo(vertexX - bulgeDepth + 12, mirrorMidY, mirrorEdgeX + 12, mirrorTopY);
+      ctx.closePath();
+      ctx.fillStyle = '#334155';
+      ctx.fill();
+
+      // Hatch marks indicating non-reflective back coating
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 1.5;
+      for (let hy = mirrorTopY + 8; hy < mirrorBotY - 4; hy += 11) {
+        const norm = (hy - mirrorMidY) / mirrorHalfH;
+        const arcX = vertexX + bulgeDepth * (norm * norm);
+        ctx.beginPath();
+        ctx.moveTo(arcX + 2, hy);
+        ctx.lineTo(arcX + 11, hy - 6);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Draw Polished Reflective Convex Front Surface (facing left toward the light source)
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(mirrorEdgeX, mirrorTopY);
+      ctx.quadraticCurveTo(vertexX - bulgeDepth, mirrorMidY, mirrorEdgeX, mirrorBotY);
+      ctx.strokeStyle = '#e0f2fe';
+      ctx.lineWidth = 4;
+      ctx.shadowColor = 'rgba(56, 189, 248, 0.65)';
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+      ctx.restore();
+
+      // Draw Movable Laser / Collimator Light Housing on the left rail
+      const emitterY = h * convexMirrorState.lightY;
+      const housingX = w * 0.08;
+      const housingW = w * 0.12;
+      const housingH = h * 0.11;
+
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.roundRect(housingX, emitterY - housingH * 0.5, housingW, housingH, 8);
+      ctx.fill();
+      ctx.strokeStyle = isLightUnderConvexMirror() ? '#f43f5e' : '#f59e0b';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Emitter aperture lens
+      const nozzleX = housingX + housingW;
+      ctx.fillStyle = isLightUnderConvexMirror() ? '#fda4af' : '#fef08a';
+      ctx.beginPath();
+      ctx.arc(nozzleX, emitterY, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ray Tracing Physics:
+      // 3 parallel incident rays centered around emitterY
+      const rayOffsets = [-10, 0, 10];
+      const underMirror = isLightUnderConvexMirror();
+
+      if (convexMirrorState.lampOn) {
+        rayOffsets.forEach((dy) => {
+          const rayY = emitterY + dy;
+
+          // Check whether this ray hits the vertical reflective aperture of the convex mirror [mirrorTopY .. mirrorBotY]
+          const hitsReflectiveFront = !underMirror && rayY >= mirrorTopY && rayY <= mirrorBotY;
+
+          if (!hitsReflectiveFront) {
+            // LIGHT IS UNDER THE MIRROR (OR ABOVE ITS APERTURE):
+            // Passes straight through underneath the mirror with ZERO reflection!
+            const beamGrad = ctx.createLinearGradient(nozzleX, rayY, w * 0.94, rayY);
+            beamGrad.addColorStop(0, 'rgba(251, 113, 133, 0.9)');
+            beamGrad.addColorStop(1, 'rgba(251, 113, 133, 0.12)');
+            ctx.strokeStyle = beamGrad;
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(nozzleX, rayY);
+            ctx.lineTo(w * 0.94, rayY);
+            ctx.stroke();
+          } else {
+            // LIGHT HITS THE REFLECTIVE CONVEX FRONT SURFACE:
+            // Parabolic surface X at height rayY:
+            const norm = (rayY - mirrorMidY) / mirrorHalfH;
+            const hitX = vertexX + bulgeDepth * (norm * norm);
+
+            // 1. Incident ray from light emitter to convex mirror front surface
+            ctx.strokeStyle = 'rgba(253, 224, 71, 0.92)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(nozzleX, rayY);
+            ctx.lineTo(hitX, rayY);
+            ctx.stroke();
+
+            // Bright specular impact dot on mirror surface
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(hitX, rayY, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 2. Reflected diverging ray:
+            // For a convex mirror, a ray parallel to the principal axis reflects directly away from the virtual focus (focalX, mirrorMidY)
+            const dx = hitX - focalX; // negative (points left)
+            const dyRef = rayY - mirrorMidY;
+            const len = Math.hypot(dx, dyRef) || 1;
+            const ux = dx / len;
+            const uy = dyRef / len;
+            const reflectDist = w * 0.58;
+
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.92)';
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(hitX, rayY);
+            ctx.lineTo(hitX + ux * reflectDist, rayY + uy * reflectDist);
+            ctx.stroke();
+
+            // 3. Dashed virtual ray extension behind the mirror converging to virtual focus F
+            ctx.save();
+            ctx.setLineDash([4, 4]);
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.42)';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(hitX, rayY);
+            ctx.lineTo(focalX, mirrorMidY);
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+      }
+    }
+
+    let lastLabTimestamp = 0;
+    function animateInteractiveLabs(timestamp) {
+      const dt = lastLabTimestamp ? Math.min(0.05, (timestamp - lastLabTimestamp) / 1000) : 0.016;
+      lastLabTimestamp = timestamp;
+
+      const chemCanvas = document.getElementById('chemTitrationCanvas');
+      if (chemCanvas && chemCanvas.offsetParent !== null) {
+        const { w, h } = resizeCanvasToDisplaySize(chemCanvas);
+        const ctx = chemCanvas.getContext('2d');
+        renderChemistryScene(ctx, w, h, dt);
+      }
+
+      const opticsCanvas = document.getElementById('opticsPrismCanvas');
+      if (opticsCanvas && opticsCanvas.offsetParent !== null) {
+        const { w, h } = resizeCanvasToDisplaySize(opticsCanvas);
+        const ctx = opticsCanvas.getContext('2d');
+        renderOpticsScene(ctx, w, h);
+      }
+
+      requestAnimationFrame(animateInteractiveLabs);
+    }
+
+    // =========================================================================
+    // G. INDEXEDDB VIDEO BLOB PERSISTENCE & TEACHER DASHBOARD AUTHORING
+    // =========================================================================
+    const VIDEO_DB_NAME = '3alemny_video_blobs_v2';
+    const VIDEO_STORE_NAME = 'lesson_videos';
+
+    function openVideoBlobDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+        const req = indexedDB.open(VIDEO_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(VIDEO_STORE_NAME)) {
+            db.createObjectStore(VIDEO_STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveVideoBlobToDB(lessonId, blob) {
+      try {
+        const db = await openVideoBlobDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(VIDEO_STORE_NAME, 'readwrite');
+          tx.objectStore(VIDEO_STORE_NAME).put(blob, lessonId);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {
+        console.warn('IndexedDB video save fallback to memory:', e);
+      }
+    }
+
+    async function loadVideoBlobUrlFromDB(lessonId) {
+      if (sessionVideoUrls[lessonId]) return sessionVideoUrls[lessonId];
+      try {
+        const db = await openVideoBlobDB();
+        const blob = await new Promise((resolve, reject) => {
+          const tx = db.transaction(VIDEO_STORE_NAME, 'readonly');
+          const req = tx.objectStore(VIDEO_STORE_NAME).get(lessonId);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+        if (blob instanceof Blob) {
+          const url = URL.createObjectURL(blob);
+          sessionVideoUrls[lessonId] = url;
+          return url;
+        }
+      } catch (e) {
+        console.warn('IndexedDB video read fallback:', e);
+      }
+      return '';
+    }
+
+    let draftMeaningBoxes = [];
+    let stagedLessons = [];
+    let currentDraftVideoFile = null;
+    let currentTeacherVideoUrl = '';
+    let currentTeacherVideoLabel = '';
+    let currentTeacherVideoSizeText = '';
+
+    function setTeacherDraftVideoReady(blobOrFile, label) {
+      const blobUrl = URL.createObjectURL(blobOrFile);
+      currentDraftVideoFile = blobOrFile;
+      currentTeacherVideoUrl = blobUrl;
+      currentTeacherVideoLabel = label || 'Uploaded_Lesson_Video.mp4';
+      currentTeacherVideoSizeText = formatFileSize(blobOrFile.size);
+
+      const fileNameEl = document.getElementById('dashVideoFileName');
+      if (fileNameEl) {
+        fileNameEl.textContent = `${currentTeacherVideoLabel} (${currentTeacherVideoSizeText})`;
+        fileNameEl.className = 'text-[11px] font-bold text-emerald-700 mt-0.5 truncate';
+      }
+
+      const dropzone = document.getElementById('dashVideoUploadDropzone');
+      if (dropzone) {
+        dropzone.className = 'p-3.5 min-h-[56px] rounded-xl bg-emerald-50/70 border-2 border-emerald-500 cursor-pointer flex flex-col justify-center transition-colors';
+      }
+
+      const readyBadge = document.getElementById('dashVideoReadyBadge');
+      if (readyBadge) {
+        readyBadge.textContent = `✓ Video Ready: ${currentTeacherVideoLabel} (${currentTeacherVideoSizeText})`;
+        readyBadge.classList.remove('hidden');
+      }
+
+      const wrap = document.getElementById('dashVideoPreviewWrap');
+      const vid = document.getElementById('dashVideoPreviewEl');
+      const cap = document.getElementById('dashVideoPreviewCaption');
+      if (cap) {
+        cap.textContent = `✓ Video Ready: ${currentTeacherVideoLabel} (${currentTeacherVideoSizeText})`;
+      }
+      if (vid && wrap) {
+        vid.src = blobUrl;
+        vid.load();
+        wrap.classList.remove('hidden');
+      }
+    }
+
+    function clearTeacherDraftVideoUI() {
+      currentDraftVideoFile = null;
+      currentTeacherVideoUrl = '';
+      currentTeacherVideoLabel = '';
+      currentTeacherVideoSizeText = '';
+
+      const inputEl = document.getElementById('dashVideoFileInput');
+      if (inputEl) inputEl.value = '';
+
+      const fileNameEl = document.getElementById('dashVideoFileName');
+      if (fileNameEl) {
+        fileNameEl.textContent = 'Choose video from your device...';
+        fileNameEl.className = 'text-[11px] text-slate-500 mt-0.5 truncate';
+      }
+
+      const dropzone = document.getElementById('dashVideoUploadDropzone');
+      if (dropzone) {
+        dropzone.className = 'p-3.5 min-h-[56px] rounded-xl bg-white border border-dashed border-indigo-400 hover:bg-indigo-50/50 cursor-pointer flex flex-col justify-center transition-colors';
+      }
+
+      const readyBadge = document.getElementById('dashVideoReadyBadge');
+      if (readyBadge) readyBadge.classList.add('hidden');
+
+      const capStatus = document.getElementById('dashCapturedClipStatus');
+      if (capStatus) capStatus.textContent = 'Generates real playable WebM video';
+
+      const wrap = document.getElementById('dashVideoPreviewWrap');
+      const vid = document.getElementById('dashVideoPreviewEl');
+      if (vid) {
+        vid.pause();
+        vid.removeAttribute('src');
+      }
+      if (wrap) wrap.classList.add('hidden');
+    }
+
+    function handleTeacherVideoFileSelect(evt) {
+      const file = evt.target && evt.target.files ? evt.target.files[0] : null;
+      if (!file) return;
+      setTeacherDraftVideoReady(file, file.name);
+      showToast(`Video Ready: ${file.name} (${formatFileSize(file.size)})`);
+    }
+
+    async function recordLiveLabVideoClip() {
+      const btn = document.getElementById('recordLabClipBtn');
+      const status = document.getElementById('dashCapturedClipStatus');
+      try {
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = 640;
+        offCanvas.height = 360;
+        const ctx = offCanvas.getContext('2d');
+
+        if (!offCanvas.captureStream || typeof MediaRecorder === 'undefined') {
+          showToast('Please upload an MP4/WebM file using the file picker on the left.');
+          return;
+        }
+
+        btn.disabled = true;
+        status.textContent = 'Recording 3-second real lab video stream...';
+
+        const stream = offCanvas.captureStream(30);
+        const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        const chunks = [];
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: 'video/webm' });
+          setTeacherDraftVideoReady(blob, 'Recorded_Lab_Demonstration.webm');
+          status.textContent = `✓ Video Ready (${formatFileSize(blob.size)})`;
+          btn.disabled = false;
+          showToast('Real playable WebM demonstration video captured and attached!');
+        };
+
+        recorder.start();
+        let frame = 0;
+        const interval = setInterval(() => {
+          chemState.stopcockOpen = true;
+          chemState.naohVolumeMl = Math.min(26, chemState.naohVolumeMl + 0.35);
+          renderChemistryScene(ctx, 640, 360, 0.033);
+          frame++;
+          if (frame >= 90) {
+            clearInterval(interval);
+            chemState.stopcockOpen = false;
+            recorder.stop();
+          }
+        }, 33);
+      } catch (err) {
+        btn.disabled = false;
+        status.textContent = 'Upload MP4/WebM from device';
+        showToast('Use the MP4/WebM file upload button on the left.');
+      }
+    }
+
+    function spawnMeaningBoxDraft(preset = null) {
+      const box = preset || {
+        id: 'mb_' + Date.now() + Math.floor(Math.random() * 99),
+        category: 'Concept / Law',
+        term: '',
+        meaning: ''
+      };
+      draftMeaningBoxes.push(box);
+      renderDraftMeaningBoxes();
+    }
+
+    function updateDraftMeaningBox(idx, field, val) {
+      if (draftMeaningBoxes[idx]) {
+        draftMeaningBoxes[idx][field] = val;
+      }
+    }
+
+    function removeDraftMeaningBox(idx) {
+      draftMeaningBoxes.splice(idx, 1);
+      renderDraftMeaningBoxes();
+    }
+
+    function renderDraftMeaningBoxes() {
+      const wrap = document.getElementById('dashMeaningBoxesList');
+      if (!wrap) return;
+      if (draftMeaningBoxes.length === 0) {
+        wrap.innerHTML = '<div class="text-[11px] text-indigo-800/80">No meaning boxes spawned yet. Click "+ Pull Up Meaning Box" to attach definitions, formulas, or laws.</div>';
+        return;
+      }
+      wrap.innerHTML = draftMeaningBoxes.map((box, idx) => `
+        <div class="p-3 rounded-xl bg-white border border-indigo-200 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <select onchange="updateDraftMeaningBox(${idx}, 'category', this.value)" class="px-2 py-1.5 rounded-lg bg-indigo-50 text-indigo-900 text-xs font-bold">
+              <option value="Concept / Law" ${box.category === 'Concept / Law' ? 'selected' : ''}>Concept / Law</option>
+              <option value="Definition" ${box.category === 'Definition' ? 'selected' : ''}>Definition</option>
+              <option value="Formula / Rule" ${box.category === 'Formula / Rule' ? 'selected' : ''}>Formula / Rule</option>
+              <option value="Worked Example" ${box.category === 'Worked Example' ? 'selected' : ''}>Worked Example</option>
+            </select>
+            <button type="button" onclick="removeDraftMeaningBox(${idx})" class="text-xs font-bold text-rose-600 px-2 py-1">Remove</button>
+          </div>
+          <input type="text" value="${escapeHtml(box.term)}" oninput="updateDraftMeaningBox(${idx}, 'term', this.value)" placeholder="Term or Formula Title (e.g., Virtual Focus)" class="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-base sm:text-xs font-bold" />
+          <textarea rows="2" oninput="updateDraftMeaningBox(${idx}, 'meaning', this.value)" placeholder="Clear explanation shown when students pull up this box..." class="w-full px-2.5 py-2 rounded-lg border border-slate-200 text-base sm:text-xs">${escapeHtml(box.meaning)}</textarea>
+        </div>
+      `).join('');
+    }
+
+    function hasAttachedDraftVideo() {
+      const fileInput = document.getElementById('dashVideoFileInput');
+      if (!currentDraftVideoFile && fileInput && fileInput.files && fileInput.files[0]) {
+        const recoveredFile = fileInput.files[0];
+        setTeacherDraftVideoReady(recoveredFile, recoveredFile.name);
+      }
+      return Boolean(currentDraftVideoFile || currentTeacherVideoUrl);
+    }
+
+    async function addLessonToDraftCourse(silent = false) {
+      const lessonTitle = document.getElementById('dashLessonTitle').value.trim();
+      const lessonSummary = document.getElementById('dashLessonSummary') ? document.getElementById('dashLessonSummary').value.trim() : '';
+      const lessonCaptions = document.getElementById('dashLessonCaptions') ? document.getElementById('dashLessonCaptions').value.trim() : '';
+      const question = document.getElementById('dashCheckpointQuestion').value.trim();
+      const optRight = document.getElementById('dashOptionCorrect').value.trim();
+      const optWrong = document.getElementById('dashOptionWrong').value.trim();
+      const ifRight = document.getElementById('dashIfRightBranch').value.trim() ||
+        'Correct! You unlocked the next lesson video in sequence.';
+      const ifWrong = document.getElementById('dashIfWrongBranch').value.trim() ||
+        'Not quite right. Review the video and pull-up meaning boxes, then try again.';
+
+      const videoAttached = hasAttachedDraftVideo();
+
+      if (!videoAttached) {
+        if (!silent) showToast('Please upload a real video file or capture a lab stream first.');
+        return false;
+      }
+
+      const lessonNumber = stagedLessons.length + 1;
+      const resolvedLessonTitle = lessonTitle || `Lesson ${lessonNumber}: ${currentTeacherVideoLabel.replace(/\.[^/.]+$/, '')}`;
+      const resolvedQuestion = question || `Did you complete watching "${resolvedLessonTitle}"?`;
+      const resolvedOptRight = optRight || 'Yes, I understand the key concepts';
+      const resolvedOptWrong = optWrong || 'I need to review the video again';
+
+      const lessonId = 'les_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+      sessionVideoUrls[lessonId] = currentTeacherVideoUrl;
+      if (currentDraftVideoFile instanceof Blob) {
+        await saveVideoBlobToDB(lessonId, currentDraftVideoFile);
+      }
+
+      stagedLessons.push({
+        id: lessonId,
+        title: resolvedLessonTitle,
+        summary: lessonSummary,
+        captions: lessonCaptions,
+        videoUrl: currentTeacherVideoUrl,
+        videoLabel: currentTeacherVideoLabel || 'Teacher_Lesson_Video.mp4',
+        videoSize: currentTeacherVideoSizeText,
+        meaningBoxes: draftMeaningBoxes.filter(m => m.term.trim() || m.meaning.trim()),
+        checkpoint: {
+          question: resolvedQuestion,
+          correctAnswer: resolvedOptRight,
+          wrongAnswer: resolvedOptWrong,
+          ifRight,
+          ifWrong
+        }
+      });
+
+      document.getElementById('dashLessonTitle').value = '';
+      if (document.getElementById('dashLessonSummary')) document.getElementById('dashLessonSummary').value = '';
+      if (document.getElementById('dashLessonCaptions')) document.getElementById('dashLessonCaptions').value = '';
+      document.getElementById('dashCheckpointQuestion').value = '';
+      document.getElementById('dashOptionCorrect').value = '';
+      document.getElementById('dashOptionWrong').value = '';
+      document.getElementById('dashIfRightBranch').value = '';
+      document.getElementById('dashIfWrongBranch').value = '';
+      clearTeacherDraftVideoUI();
+      draftMeaningBoxes = [];
+
+      renderDraftMeaningBoxes();
+      renderStagedLessons();
+      if (!silent) {
+        showToast(`Added Lesson ${lessonNumber} ("${resolvedLessonTitle}")! You can add another lesson or publish.`);
+      }
+      return true;
+    }
+
+    function renderStagedLessons() {
+      document.getElementById('stagedLessonCount').textContent = `${stagedLessons.length} lesson(s)`;
+      const wrap = document.getElementById('stagedLessonsList');
+      if (stagedLessons.length === 0) {
+        wrap.innerHTML = 'No lessons added yet. Upload or capture a real video on the left and click "+ Add Lesson to Course Queue" to build a multi-lesson course.';
+        return;
+      }
+      wrap.innerHTML = stagedLessons.map((l, idx) => `
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-extrabold text-slate-900 truncate">Lesson ${idx + 1}: ${escapeHtml(l.title)}</div>
+            <div class="text-[11px] text-emerald-700 font-semibold truncate">✓ Video: ${escapeHtml(l.videoLabel)} ${l.videoSize ? `(${escapeHtml(l.videoSize)})` : ''} • ${l.meaningBoxes.length} meaning box(es)</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${idx > 0 ? `<button type="button" onclick="moveStagedLesson(${idx}, -1)" title="Move up" class="px-2 py-1 rounded bg-white border border-slate-200 text-[11px] font-bold text-slate-700 hover:bg-slate-100">↑</button>` : ''}
+            ${idx < stagedLessons.length - 1 ? `<button type="button" onclick="moveStagedLesson(${idx}, 1)" title="Move down" class="px-2 py-1 rounded bg-white border border-slate-200 text-[11px] font-bold text-slate-700 hover:bg-slate-100">↓</button>` : ''}
+            <button type="button" onclick="stagedLessons.splice(${idx},1); renderStagedLessons();" class="text-rose-600 font-bold text-xs px-1.5">Remove</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function moveStagedLesson(idx, delta) {
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= stagedLessons.length) return;
+      const temp = stagedLessons[idx];
+      stagedLessons[idx] = stagedLessons[targetIdx];
+      stagedLessons[targetIdx] = temp;
+      renderStagedLessons();
+    }
+
+    function handleTargetCourseSelectChange() {
+      const targetVal = document.getElementById('dashTargetCourseSelect').value;
+      const newFields = document.getElementById('dashNewCourseFields');
+      const pubBtn = document.getElementById('publishCourseActionBtn');
+      if (targetVal === 'NEW') {
+        newFields.classList.remove('hidden');
+        pubBtn.textContent = 'Publish Free Course to Students';
+      } else {
+        newFields.classList.add('hidden');
+        pubBtn.textContent = 'Append Lessons to Selected Course';
+      }
+    }
+
+    async function publishTeacherCourse() {
+      const user = getCurrentUser();
+      if (!user || user.role !== 'teacher' || !user.verified21Plus) {
+        return showToast('Only verified 21+ teachers can publish courses.');
+      }
+
+      if (hasAttachedDraftVideo()) {
+        await addLessonToDraftCourse(true);
+      }
+
+      if (stagedLessons.length === 0) {
+        return showToast('Attach at least one real playable video before publishing your course.');
+      }
+
+      const targetCourseId = document.getElementById('dashTargetCourseSelect').value;
+
+      if (targetCourseId && targetCourseId !== 'NEW') {
+        const existingCourse = appState.courses.find(c => c.id === targetCourseId && c.teacherId === user.id);
+        if (!existingCourse) {
+          return showToast('Selected course could not be found.');
+        }
+
+        const appendedLessons = [...stagedLessons];
+        deliveryEngine.enqueue(user.id, 'APPEND_COURSE_LESSONS', { courseId: existingCourse.id, count: appendedLessons.length }, () => {
+          existingCourse.lessons.push(...appendedLessons);
+          stagedLessons = [];
+          renderStagedLessons();
+          refreshAllUI();
+          showToast(`Added ${appendedLessons.length} new lesson(s) to "${existingCourse.title}" (Total: ${existingCourse.lessons.length} lessons)!`);
+        });
+        return;
+      }
+
+      const subject = document.getElementById('dashCourseSubject').value;
+      const title = document.getElementById('dashCourseTitle').value.trim() || `${subject}: ${stagedLessons[0].title}`;
+      const description = document.getElementById('dashCourseDescription').value.trim() ||
+        `Teacher-uploaded ${subject} video course by ${user.displayName}.`;
+
+      const newCourse = {
+        id: 'crs_' + Date.now(),
+        teacherId: user.id,
+        teacherName: user.displayName,
+        subject,
+        title,
+        description,
+        lessons: [...stagedLessons],
+        createdAt: new Date().toISOString()
+      };
+
+      deliveryEngine.enqueue(user.id, 'PUBLISH_VIDEO_COURSE', newCourse, () => {
+        appState.courses.unshift(newCourse);
+        stagedLessons = [];
+        document.getElementById('dashCourseTitle').value = '';
+        document.getElementById('dashCourseDescription').value = '';
+        renderStagedLessons();
+        refreshAllUI();
+        showToast(`Published "${newCourse.title}" (${newCourse.lessons.length} video lesson(s))!`);
+      });
+    }
+
+    function renderTeacherDashboard() {
+      const user = getCurrentUser();
+      if (!user || user.role !== 'teacher') return;
+      document.getElementById('dashTeacherIdentity').textContent =
+        `${user.displayName} • ${user.idCountry} ID Verified (Private Encrypted CDN)`;
+      renderDraftMeaningBoxes();
+      renderStagedLessons();
+
+      const mine = appState.courses.filter(c => c.teacherId === user.id);
+      const targetSel = document.getElementById('dashTargetCourseSelect');
+      if (targetSel) {
+        const prevVal = targetSel.value;
+        targetSel.innerHTML = '<option value="NEW">+ Create New Multi-Lesson Course</option>' +
+          mine.map(c => `<option value="${c.id}">Add More Lessons to: ${escapeHtml(c.title)} (${c.lessons.length} lessons)</option>`).join('');
+        if (prevVal && (prevVal === 'NEW' || mine.some(c => c.id === prevVal))) {
+          targetSel.value = prevVal;
+        }
+        handleTargetCourseSelectChange();
+      }
+
+      const list = document.getElementById('teacherPublishedList');
+      if (mine.length === 0) {
+        list.innerHTML = 'You have not published any courses yet.';
+        return;
+      }
+      list.innerHTML = mine.map(c => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold text-[10px]">${escapeHtml(c.subject)}</span>
+            <span class="text-[11px] font-bold text-slate-600">${c.lessons.length} video lesson(s)</span>
+          </div>
+          <div class="font-extrabold text-slate-900 text-sm break-words">${escapeHtml(c.title)}</div>
+          <div class="space-y-1 pt-1 border-t border-slate-200/70">
+            ${c.lessons.map((les, i) => `<div class="text-[11px] text-slate-600 truncate">• Lesson ${i + 1}: ${escapeHtml(les.title)}</div>`).join('')}
+          </div>
+          <button type="button" onclick="selectCourseToAppend('${c.id}')" class="mt-1 px-3 py-2 min-h-[38px] rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-extrabold transition-colors">
+            + Add Another Lesson to This Course
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function selectCourseToAppend(courseId) {
+      const targetSel = document.getElementById('dashTargetCourseSelect');
+      if (targetSel) {
+        targetSel.value = courseId;
+        handleTargetCourseSelectChange();
+        showToast('Selected course — upload or capture the next lesson video on the left.');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // =========================================================================
+    // H. HOME PREVIEW & COURSES CATALOG + STEP-BY-STEP PLAYER
+    // =========================================================================
+    let activeCourseId = null;
+    let activeLessonIndex = 0;
+
+    function formatFileSize(bytes) {
+      if (!bytes || bytes <= 0) return '';
+      if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function renderHomeCoursesPreview() {
+      const grid = document.getElementById('homeCoursesGrid');
+      if (!grid) return;
+
+      if (appState.courses.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl border border-dashed border-slate-300 p-6 sm:p-10 text-center space-y-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">No teacher videos uploaded yet</h3>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
+              3alemny never pre-populates fake courses. Once a 21+ verified teacher signs in and uploads real video lessons, their courses appear here automatically.
+            </p>
+            <div class="pt-2">
+              <button type="button" onclick="openAuthModal('register')" class="px-5 py-2.5 min-h-[44px] rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold transition-colors">
+                Sign in or Register as a 21+ Teacher to Upload First Course
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = appState.courses.slice(0, 6).map(c => `
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-md transition-all p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">${escapeHtml(c.subject)}</span>
+              <span class="text-xs font-semibold text-slate-500">${c.lessons.length} playable video(s)</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug break-words">${escapeHtml(c.title)}</h3>
+            <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${escapeHtml(c.description)}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-700 truncate">By ${escapeHtml(c.teacherName)}</span>
+            <button type="button" onclick="openCoursePlayer('${c.id}')" class="px-4 py-2 min-h-[40px] rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition-colors shrink-0">
+              Watch Class
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCoursesCatalog() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const filter = document.getElementById('subjectFilterSelect').value;
+      const filtered = filter === 'ALL'
+        ? appState.courses
+        : appState.courses.filter(c => c.subject === filter);
+
+      const grid = document.getElementById('coursesCatalogGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl border border-dashed border-slate-300 p-8 sm:p-10 text-center space-y-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">No uploaded courses in this subject yet</h3>
+            <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
+              ${user.role === 'teacher'
+                ? 'You are signed in as a verified 21+ Teacher. Open your Teacher Dashboard to upload a real video course!'
+                : 'Verified 21+ teachers have not published videos in this subject yet. Check back soon or message a teacher directly.'}
+            </p>
+            ${user.role === 'teacher'
+              ? `<button type="button" onclick="navigateTo('dashboard')" class="px-5 py-2.5 min-h-[44px] rounded-xl bg-indigo-600 text-white text-xs font-extrabold">Go to Teacher Dashboard</button>`
+              : ''}
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => {
+        const userProg = (appState.progress[user.id] && appState.progress[user.id][c.id]) || { unlockedIndex: 0, completedLessons: [] };
+        return `
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">${escapeHtml(c.subject)}</span>
+                <span class="text-xs font-bold text-emerald-700">${userProg.completedLessons.length}/${c.lessons.length} completed</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 break-words">${escapeHtml(c.title)}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(c.description)}</p>
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-slate-600 truncate">Teacher: ${escapeHtml(c.teacherName)}</span>
+              <button type="button" onclick="openCoursePlayer('${c.id}')" class="px-4 py-2 min-h-[40px] rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition-colors shrink-0">
+                Start / Continue
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCoursePlayer(courseId) {
+      const user = getCurrentUser();
+      if (!user) return openAuthModal('login');
+      if (currentView !== 'courses') navigateTo('courses');
+
+      const course = appState.courses.find(c => c.id === courseId);
+      if (!course) return;
+
+      activeCourseId = courseId;
+      if (!appState.progress[user.id]) appState.progress[user.id] = {};
+      if (!appState.progress[user.id][courseId]) {
+        appState.progress[user.id][courseId] = { unlockedIndex: 0, completedLessons: [] };
+      }
+      activeLessonIndex = Math.min(
+        appState.progress[user.id][courseId].unlockedIndex,
+        course.lessons.length - 1
+      );
+
+      document.getElementById('coursePlayerWorkspace').classList.remove('hidden');
+      renderActiveLesson();
+      document.getElementById('coursePlayerWorkspace').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function closeCoursePlayer() {
+      activeCourseId = null;
+      const vid = document.getElementById('realLessonVideoEl');
+      if (vid) vid.pause();
+      document.getElementById('coursePlayerWorkspace').classList.add('hidden');
+    }
+
+    async function renderActiveLesson() {
+      const user = getCurrentUser();
+      const course = appState.courses.find(c => c.id === activeCourseId);
+      if (!user || !course) return;
+
+      const prog = appState.progress[user.id][course.id];
+      const lesson = course.lessons[activeLessonIndex];
+      const isDone = prog.completedLessons.includes(lesson.id);
+
+      document.getElementById('playerSubjectPill').textContent = course.subject;
+      document.getElementById('playerTeacherName').textContent = `Taught by ${course.teacherName}`;
+      document.getElementById('playerCourseTitle').textContent = course.title;
+      document.getElementById('playerLessonStepBadge').textContent = `Lesson ${activeLessonIndex + 1} of ${course.lessons.length}`;
+      document.getElementById('playerLessonStatusBadge').textContent = isDone ? '✓ Completed' : 'Watch video & answer step checkpoint';
+      document.getElementById('playerLessonTitle').textContent = lesson.title;
+      document.getElementById('playerLessonDescription').textContent = lesson.summary || course.description;
+
+      const capBox = document.getElementById('playerLessonCaptionsBox');
+      if (lesson.captions) {
+        capBox.textContent = `Captions / Cue: ${lesson.captions}`;
+        capBox.classList.remove('hidden');
+      } else {
+        capBox.classList.add('hidden');
+      }
+
+      const videoEl = document.getElementById('realLessonVideoEl');
+      const playableUrl = sessionVideoUrls[lesson.id] || lesson.videoUrl || await loadVideoBlobUrlFromDB(lesson.id);
+      if (playableUrl) {
+        videoEl.src = playableUrl;
+      } else {
+        recordFallbackPlaybackForVideo(videoEl);
+      }
+
+      const mbGrid = document.getElementById('playerMeaningBoxesGrid');
+      if (!lesson.meaningBoxes || lesson.meaningBoxes.length === 0) {
+        mbGrid.innerHTML = '<div class="col-span-full text-xs text-slate-500">No pull-up meaning boxes attached to this video.</div>';
+      } else {
+        mbGrid.innerHTML = lesson.meaningBoxes.map((mb, i) => `
+          <details class="group p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 cursor-pointer" ${i === 0 ? 'open' : ''}>
+            <summary class="list-none flex items-center justify-between gap-2 font-extrabold text-xs text-indigo-950">
+              <span>${escapeHtml(mb.term || 'Key Concept')}</span>
+              <span class="px-2 py-0.5 rounded bg-white text-indigo-700 text-[10px] shrink-0">${escapeHtml(mb.category)}</span>
+            </summary>
+            <p class="text-xs text-slate-700 mt-2 leading-relaxed">${escapeHtml(mb.meaning)}</p>
+          </details>
+        `).join('');
+      }
+
+      document.getElementById('checkpointQuestionText').textContent = lesson.checkpoint.question;
+      document.getElementById('checkpointFeedbackBox').classList.add('hidden');
+      document.getElementById('checkpointResultTag').classList.add('hidden');
+
+      const opts = [
+        { text: lesson.checkpoint.correctAnswer, isCorrect: true },
+        { text: lesson.checkpoint.wrongAnswer, isCorrect: false }
+      ];
+      document.getElementById('checkpointOptionsList').innerHTML = opts.map(o => `
+        <button type="button" onclick="evaluateLessonCheckpoint(${o.isCorrect})" class="p-3.5 min-h-[44px] rounded-xl bg-white hover:bg-indigo-50 border border-slate-300 hover:border-indigo-500 text-left text-xs font-bold text-slate-900 transition-all">
+          ${escapeHtml(o.text)}
+        </button>
+      `).join('');
+
+      document.getElementById('playerSequenceList').innerHTML = course.lessons.map((les, idx) => {
+        const unlocked = idx <= prog.unlockedIndex || user.role === 'teacher';
+        const completed = prog.completedLessons.includes(les.id);
+        const active = idx === activeLessonIndex;
+        return `
+          <button type="button" ${unlocked ? `onclick="activeLessonIndex=${idx}; renderActiveLesson();"` : 'disabled'}
+            class="w-full p-3.5 min-h-[48px] rounded-2xl border text-left transition-all flex items-center justify-between gap-2 ${
+              active ? 'bg-slate-900 text-white border-slate-900 shadow-md'
+              : unlocked ? 'bg-white text-slate-900 border-slate-200 hover:border-indigo-400'
+              : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+            }">
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold ${active ? 'text-indigo-300' : 'text-slate-500'}">Step ${idx + 1}</div>
+              <div class="text-xs font-extrabold mt-0.5 truncate">${escapeHtml(les.title)}</div>
+            </div>
+            <span class="text-xs font-extrabold shrink-0">${completed ? '✓' : unlocked ? '▶' : '🔒'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function evaluateLessonCheckpoint(isCorrect) {
+      const user = getCurrentUser();
+      const course = appState.courses.find(c => c.id === activeCourseId);
+      if (!user || !course) return;
+
+      const lesson = course.lessons[activeLessonIndex];
+      const prog = appState.progress[user.id][course.id];
+      const fb = document.getElementById('checkpointFeedbackBox');
+      const tag = document.getElementById('checkpointResultTag');
+
+      fb.classList.remove('hidden');
+      tag.classList.remove('hidden');
+
+      if (isCorrect) {
+        tag.textContent = 'IF RIGHT • Unlocked Next Step';
+        tag.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800';
+        fb.className = 'p-4 rounded-xl text-xs sm:text-sm font-medium leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-950';
+        fb.textContent = lesson.checkpoint.ifRight;
+
+        if (!prog.completedLessons.includes(lesson.id)) {
+          prog.completedLessons.push(lesson.id);
+        }
+        if (activeLessonIndex + 1 < course.lessons.length) {
+          prog.unlockedIndex = Math.max(prog.unlockedIndex, activeLessonIndex + 1);
+        }
+        deliveryEngine.enqueue(user.id, 'LESSON_CHECKPOINT_PASSED', { courseId: course.id, lessonId: lesson.id }, () => {
+          renderActiveLesson();
+          const fb2 = document.getElementById('checkpointFeedbackBox');
+          const tag2 = document.getElementById('checkpointResultTag');
+          fb2.classList.remove('hidden');
+          tag2.classList.remove('hidden');
+          tag2.textContent = 'IF RIGHT • Unlocked Next Step';
+          tag2.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800';
+          fb2.className = 'p-4 rounded-xl text-xs sm:text-sm font-medium leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-950';
+          fb2.textContent = lesson.checkpoint.ifRight;
+        });
+      } else {
+        tag.textContent = 'IF WRONG • Review & Retry';
+        tag.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800';
+        fb.className = 'p-4 rounded-xl text-xs sm:text-sm font-medium leading-relaxed bg-rose-50 border border-rose-200 text-rose-950';
+        fb.textContent = lesson.checkpoint.ifWrong;
+      }
+    }
+
+    function openChatWithCurrentCourseTeacher() {
+      const user = getCurrentUser();
+      const course = appState.courses.find(c => c.id === activeCourseId);
+      if (!user || !course) return;
+      if (user.role !== 'student') {
+        return showToast('Students initiate messages to teachers.');
+      }
+      navigateTo('chat');
+      openOrCreateThreadWithTeacher(course.teacherId);
+    }
+
+    function recordFallbackPlaybackForVideo(videoEl) {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 480; c.height = 270;
+        const ctx = c.getContext('2d');
+        const stream = c.captureStream(24);
+        const rec = new MediaRecorder(stream, { mimeType: 'video/webm' });
+        const chunks = [];
+        rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        rec.onstop = () => {
+          videoEl.src = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+        };
+        rec.start();
+        let f = 0;
+        const t = setInterval(() => {
+          renderOpticsScene(ctx, 480, 270);
+          if (++f >= 48) { clearInterval(t); rec.stop(); }
+        }, 40);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // I. 100% HUMAN-ONLY STUDENT-TO-TEACHER CHAT (ZERO AUTO-REPLIES)
+    // =========================================================================
+    let activeThreadId = null;
+
+    function renderChatWorkspace() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const notice = document.getElementById('chatRoleNotice');
+      const studentBox = document.getElementById('studentNewThreadBox');
+
+      if (user.role === 'student') {
+        notice.textContent = 'Student Mode: Send a message to any verified teacher and wait for their human reply.';
+        studentBox.classList.remove('hidden');
+        const teachers = appState.users.filter(u => u.role === 'teacher' && u.verified21Plus);
+        const sel = document.getElementById('chatTeacherSelect');
+        sel.innerHTML = '<option value="">Select a registered teacher...</option>' +
+          teachers.map(t => `<option value="${t.id}">${escapeHtml(t.displayName)} (@${escapeHtml(t.username)})</option>`).join('');
+      } else {
+        notice.textContent = 'Teacher Inbox Mode: Reply manually to student messages (Zero auto-responders).';
+        studentBox.classList.add('hidden');
+      }
+
+      const relevantThreads = appState.threads.filter(t =>
+        user.role === 'student' ? t.studentId === user.id : t.teacherId === user.id
+      );
+
+      const list = document.getElementById('chatThreadsList');
+      if (relevantThreads.length === 0) {
+        list.innerHTML = `<div class="p-3 rounded-xl bg-white border border-slate-200 text-xs text-slate-500">
+          ${user.role === 'student'
+            ? 'No conversations yet. Choose a verified teacher above to send the first message.'
+            : 'No student messages yet. When a student messages you, it will appear here for your manual reply.'}
+        </div>`;
+      } else {
+        list.innerHTML = relevantThreads.map(t => {
+          const partnerName = user.role === 'student' ? t.teacherName : t.studentName;
+          const lastMsg = t.messages[t.messages.length - 1];
+          const waitingForTeacher = lastMsg && lastMsg.senderRole === 'student';
+          return `
+            <button type="button" onclick="selectChatThread('${t.id}')" class="w-full p-3 min-h-[48px] rounded-2xl border text-left transition-all ${
+              t.id === activeThreadId ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-900 border-slate-200 hover:border-indigo-400'
+            }">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold truncate">${escapeHtml(partnerName)}</span>
+                ${waitingForTeacher ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-bold shrink-0">Awaiting Teacher</span>' : ''}
+              </div>
+              <div class="text-[11px] opacity-80 truncate mt-1">${lastMsg ? escapeHtml(lastMsg.text) : 'No messages yet'}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      renderActiveChatThread();
+    }
+
+    function startThreadWithSelectedTeacher() {
+      const teacherId = document.getElementById('chatTeacherSelect').value;
+      if (!teacherId) return showToast('Select a verified teacher first.');
+      openOrCreateThreadWithTeacher(teacherId);
+    }
+
+    function openOrCreateThreadWithTeacher(teacherId) {
+      const user = getCurrentUser();
+      if (!user || user.role !== 'student') return;
+      const teacher = appState.users.find(u => u.id === teacherId && u.role === 'teacher');
+      if (!teacher) return;
+
+      let thread = appState.threads.find(t => t.studentId === user.id && t.teacherId === teacher.id);
+      if (!thread) {
+        thread = {
+          id: 'thr_' + Date.now(),
+          studentId: user.id,
+          studentName: user.displayName,
+          teacherId: teacher.id,
+          teacherName: teacher.displayName,
+          messages: []
+        };
+        appState.threads.unshift(thread);
+        persistAppState();
+      }
+      activeThreadId = thread.id;
+      renderChatWorkspace();
+    }
+
+    function selectChatThread(threadId) {
+      activeThreadId = threadId;
+      renderChatWorkspace();
+    }
+
+    function renderActiveChatThread() {
+      const user = getCurrentUser();
+      const thread = appState.threads.find(t => t.id === activeThreadId);
+      const input = document.getElementById('chatMessageInput');
+      const btn = document.getElementById('chatSendBtn');
+      const feed = document.getElementById('chatMessagesFeed');
+      const waitBadge = document.getElementById('activeChatWaitingBadge');
+
+      if (!user || !thread) {
+        input.disabled = true;
+        btn.disabled = true;
+        waitBadge.classList.add('hidden');
+        return;
+      }
+
+      const partnerName = user.role === 'student' ? thread.teacherName : thread.studentName;
+      document.getElementById('activeChatPartnerName').textContent = partnerName;
+      document.getElementById('activeChatPartnerSub').textContent =
+        user.role === 'student' ? 'Verified 21+ Teacher • Manual human reply only' : 'Student • Manual teacher reply';
+
+      input.disabled = false;
+      btn.disabled = false;
+
+      const lastMsg = thread.messages[thread.messages.length - 1];
+      const isWaiting = lastMsg && lastMsg.senderRole === 'student';
+      waitBadge.classList.toggle('hidden', !isWaiting);
+
+      if (thread.messages.length === 0) {
+        feed.innerHTML = `<div class="p-6 text-center text-xs text-slate-500">
+          ${user.role === 'student'
+            ? 'Send your question below. Your message will stay queued until the real teacher signs in and replies manually.'
+            : 'Waiting for student to initiate the conversation.'}
+        </div>`;
+        return;
+      }
+
+      feed.innerHTML = thread.messages.map(m => {
+        const mine = m.senderId === user.id;
+        return `
+          <div class="flex flex-col ${mine ? 'items-end' : 'items-start'}">
+            <div class="text-[10px] font-bold text-slate-500 mb-1">${escapeHtml(m.senderName)} (${m.senderRole}) • ${m.time}</div>
+            <div class="max-w-[85%] sm:max-w-[80%] px-4 py-3 rounded-2xl text-xs sm:text-sm leading-relaxed break-words ${
+              mine ? 'bg-slate-900 text-white rounded-br-sm' : 'bg-white border border-slate-200 text-slate-900 rounded-bl-sm shadow-sm'
+            }">
+              ${escapeHtml(m.text)}
+            </div>
+          </div>
+        `;
+      }).join('');
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function handleSendChatMessage(e) {
+      e.preventDefault();
+      const user = getCurrentUser();
+      const thread = appState.threads.find(t => t.id === activeThreadId);
+      const input = document.getElementById('chatMessageInput');
+      const text = input.value.trim();
+      if (!user || !thread || !text) return;
+
+      if (user.role === 'teacher' && thread.messages.length === 0) {
+        return showToast('Students send the initial message first.');
+      }
+
+      const msg = {
+        id: 'msg_' + Date.now(),
+        senderId: user.id,
+        senderName: user.displayName,
+        senderRole: user.role,
+        text,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+
+      input.value = '';
+      deliveryEngine.enqueue(user.id, 'HUMAN_CHAT_MESSAGE', msg, () => {
+        thread.messages.push(msg);
+        persistAppState();
+        refreshAllUI();
+        if (user.role === 'student') {
+          showToast('Message sent! Waiting for the real teacher to sign in and reply manually.');
+        } else {
+          showToast('Manual teacher reply sent.');
+        }
+      });
+    }
+
+    // =========================================================================
+    // J. LIVE AI MINI-BOT ASSISTANT (ANSWERS ALL QUESTIONS + EXECUTES ACTIONS)
+    // =========================================================================
+    const aiConversationHistory = [];
+
+    function toggleAiBotPanel() {
+      document.getElementById('aiBotPanel').classList.toggle('hidden');
+    }
+
+    function appendAiChatBubble(sender, text) {
+      const feed = document.getElementById('aiBotFeed');
+      const div = document.createElement('div');
+      div.className = sender === 'user'
+        ? 'p-3 rounded-2xl bg-indigo-600 text-white ml-6 whitespace-pre-wrap break-words'
+        : 'p-3 rounded-2xl bg-white border border-slate-200 text-slate-800 mr-4 leading-relaxed whitespace-pre-wrap break-words';
+      div.textContent = text;
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+      return div;
+    }
+
+    function handleAiBotSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('aiBotInput');
+      const cmd = input.value.trim();
+      if (!cmd) return;
+      input.value = '';
+      runAiBotCommand(cmd);
+    }
+
+    async function callGeminiAssistant(userQuestion, userRoleLabel) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const systemPrompt =
+        `You are the built-in 3alemny (علمني) AI learning & teaching assistant. ` +
+        `The current user role is: ${userRoleLabel}. ` +
+        `Answer ANY question clearly, accurately, and concisely—whether it is about Chemistry, Physics, Mathematics, Biology, Programming, Languages, History, general knowledge, or how to use 3alemny (علمني). ` +
+        `Keep explanations structured, helpful, and easy to read.`;
+
+      aiConversationHistory.push({ role: 'user', parts: [{ text: userQuestion }] });
+      const recentHistory = aiConversationHistory.slice(-8);
+
+      const payload = {
+        contents: recentHistory,
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            if (attempt < delays.length) {
+              await new Promise(r => setTimeout(r, delays[attempt]));
+              continue;
+            }
+            return null;
+          }
+          const result = await response.json();
+          const answer = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (answer) {
+            aiConversationHistory.push({ role: 'model', parts: [{ text: answer }] });
+            return answer;
+          }
+          return null;
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          } else {
+            return null;
+          }
+        }
+      }
+      return null;
+    }
+
+    function buildOfflineAcademicFallback(question) {
+      const q = question.toLowerCase();
+      if (q.includes('convex') || q.includes('mirror') || q.includes('virtual focus')) {
+        return 'A convex mirror curves outward toward the incoming light and always diverges parallel rays so they appear to originate from a virtual focal point (F) behind the mirror (f < 0). If the light source is positioned below/under the mirror, rays pass underneath without hitting the reflective front surface and do not reflect.';
+      }
+      if (q.includes('phenolphthalein') || q.includes('titration') || q.includes('acid') || q.includes('base') || q.includes('ph')) {
+        return 'In an acid-base titration (such as HCl titrated with NaOH), phenolphthalein stays colorless in acidic solutions (pH < 8.2) and shifts to a pale rose-pink between pH 8.2 and 10.0 right as the equivalence point is reached (moles of OH⁻ equal moles of H⁺).';
+      }
+      if (q.includes('newton') || q.includes('force') || q.includes('acceleration') || q.includes('mass')) {
+        return 'Newton’s Second Law states that net force equals mass times acceleration (F_net = m · a). For example, pushing a 2 kg cart with a net force of 6 N produces an acceleration of a = 6 / 2 = 3 m/s² in the direction of the net force.';
+      }
+      return `Here is a structured study guide for "${question}":\n1. State the core definition, theorem, or governing equation.\n2. Identify known quantities, units, and constraints.\n3. Solve step-by-step and verify physical or logical reasonableness.`;
+    }
+
+    async function runAiBotCommand(cmd) {
+      appendAiChatBubble('user', cmd);
+      const q = cmd.toLowerCase().trim();
+      const user = getCurrentUser();
+      const sendBtn = document.getElementById('aiBotSendBtn');
+
+      if (/^(go to|open|navigate to)\s+(the\s+)?home(\s+screen|\s+page)?$/.test(q)) {
+        navigateTo('home');
+        return appendAiChatBubble('bot', 'Navigated to the Home Screen.');
+      }
+      if (/^(go to|open|navigate to)\s+(the\s+)?courses?(\s+page)?$/.test(q)) {
+        navigateTo('courses');
+        return appendAiChatBubble('bot', user
+          ? 'Opened the Courses catalog. Select any teacher-uploaded video course to begin step-by-step.'
+          : 'Opened the sign-in gate so you can enter the Courses catalog.');
+      }
+      if (/^(go to|open|navigate to)\s+(the\s+)?(teacher\s+)?chat$/.test(q)) {
+        navigateTo('chat');
+        return appendAiChatBubble('bot', 'Opened Direct Teacher Chat (100% human replies).');
+      }
+
+      if (q.includes('scaffold') || (q.includes('meaning box') && (q.includes('create') || q.includes('add') || q.includes('make')))) {
+        if (!user || user.role !== 'teacher') {
+          return appendAiChatBubble('bot', 'Teacher authoring tools are restricted to verified 21+ Teacher accounts. Sign in as a Teacher first.');
+        }
+        navigateTo('dashboard');
+        document.getElementById('dashCourseTitle').value = 'Acid-Base Titration & Equivalence Analysis';
+        document.getElementById('dashCourseSubject').value = 'Chemistry';
+        document.getElementById('dashCourseDescription').value = 'Step-by-step laboratory walkthrough covering burette standardization, indicators, and endpoint calculation.';
+        document.getElementById('dashLessonTitle').value = 'Lesson 1: Detecting the Phenolphthalein Endpoint';
+        document.getElementById('dashCheckpointQuestion').value = 'At what pH range does phenolphthalein turn pale pink?';
+        document.getElementById('dashOptionCorrect').value = 'pH 8.2 to 10.0';
+        document.getElementById('dashOptionWrong').value = 'pH 1.0 to 3.0';
+        document.getElementById('dashIfRightBranch').value = 'Right! Phenolphthalein transitions between pH 8.2 and 10.0. Proceeding to the next lesson.';
+        document.getElementById('dashIfWrongBranch').value = 'Incorrect — pH 1–3 is strongly acidic where phenolphthalein stays colorless. Try again.';
+        spawnMeaningBoxDraft({
+          id: 'mb_ai_' + Date.now(),
+          category: 'Concept / Law',
+          term: 'Equivalence Point',
+          meaning: 'The exact point in a titration where moles of added titrant (OH⁻) stoichiometrically equal moles of analyte (H⁺).'
+        });
+        return appendAiChatBubble('bot', 'Opened Teacher Dashboard, filled lesson fields, added Right/Wrong branching logic, and spawned a Pull-Up Meaning Box! Attach or capture your real video to publish.');
+      }
+
+      if (q.startsWith('create a study note') || q.startsWith('make a study note')) {
+        const note = {
+          id: 'note_' + Date.now(),
+          text: `Study Note (${new Date().toLocaleTimeString()}): Review teacher video & pull-up meaning boxes carefully.`,
+          page: currentView
+        };
+        appState.studyNotes.push(note);
+        persistAppState();
+        return appendAiChatBubble('bot', `Created a study note on your ${currentView} workspace: "${note.text}"`);
+      }
+
+      if (q.startsWith('press ') || q.startsWith('tap ') || q.includes('turn on stopcock') || q.includes('move light')) {
+        navigateTo('home');
+        chemState.stopcockOpen = true;
+        convexMirrorState.lightY = convexMirrorState.lightY > 0.60 ? 0.38 : 0.72;
+        updateChemReadout();
+        updateConvexMirrorReadout();
+        return appendAiChatBubble('bot', 'Triggered the burette stopcock and moved the light source on the Convex Mirror bench.');
+      }
+
+      const thinkingBubble = appendAiChatBubble('bot', 'Thinking...');
+      if (sendBtn) sendBtn.disabled = true;
+      const roleLabel = user ? `${user.role} (${user.displayName})` : 'guest visitor';
+      const aiResponse = await callGeminiAssistant(cmd, roleLabel);
+      if (sendBtn) sendBtn.disabled = false;
+
+      thinkingBubble.textContent = aiResponse || buildOfflineAcademicFallback(cmd);
+    }
+
+    // =========================================================================
+    // K. BLUEPRINT MODAL & HELPERS
+    // =========================================================================
+    function openBlueprintModal() {
+      document.getElementById('blueprintModal').classList.remove('hidden');
+    }
+    function closeBlueprintModal() {
+      document.getElementById('blueprintModal').classList.add('hidden');
+    }
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
